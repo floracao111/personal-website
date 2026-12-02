@@ -109,24 +109,231 @@ window.PROJECTS = [
       noteLabel: 'With thanks',
       note: '<a href="https://www.wicinternet.org/2024-01/22/c_976313.htm" target="_blank" rel="noopener">Shi Chengchuan</a> has been a true inspiration to me and many others. I’m grateful for the conversations that sparked this project and the opportunity to support Voibook’s mission.',
     },
-    // Portfolio pages — pages 2–7 of "Flora Cao Portfolio.pdf", made with: osascript -l JavaScript scripts/pdf-pages.js <pdf> <folder>
-    hero: {
-      alt: 'CuedData portfolio',
-      star: '#fd6e63', // big star in Voibook's logo orange, before "Scroll to read about this project"
-      ratio: '2000 / 1413',
-      pages: [
-        'assets/projects/cueddata/web/pages/page-01.jpg?v=3',
-        'assets/projects/cueddata/web/pages/page-02.jpg?v=2',
-        'assets/projects/cueddata/web/pages/page-03.jpg?v=2',
-        'assets/projects/cueddata/web/pages/page-04.jpg?v=2',
-        'assets/projects/cueddata/web/pages/page-05.jpg?v=2',
-        'assets/projects/cueddata/web/pages/page-06.jpg?v=2',
-      ],
-    },
+    // The portfolio pages, rebuilt for reading down the page. Pictures are cut from the Figma frames (web/story/).
+    column: true, // one reading width; only sections marked wide use the whole page
+    tone: '#e8604f', // Voibook's orange, a step deeper so it reads on white
+    toneSoft: '#fff3f0',
+    hero: { src: 'assets/projects/cueddata/web/story/hero.jpg', ratio: '3 / 2', alt: 'The CuedData setup: robotic hand and arm, mannequin head, a phone recording, and the web interface on a laptop' },
     sections: [
       {
+        heading: 'First, what is Cued Speech?',
+        text: [
+          'Cued Speech is a method that makes spoken language visible through visual cues.',
+          'Unlike sign languages, Cued Speech follows the structure of spoken language by representing consonants with 8 hand shapes and vowels with 5 hand positions.',
+        ],
+        mediaWidth: '760px',
+        media: [{ src: 'assets/projects/cueddata/web/story/cs-chart.jpg', ratio: '1887 / 323', alt: 'Eight hand shapes representing consonants, and five hand positions representing vowels' }],
+      },
+      {
+        cardCols: 3,
+        cardLook: 'stat',
+        cards: [
+          { tag: '27.8M', heading: 'people with hearing disabilities in China', text: 'China Disabled Persons’ Federation' },
+          { tag: '↑44%', heading: 'speech perception with Cued Speech cues', text: 'Journal of Speech, Language, and Hearing Research' },
+          { tag: '90%+', heading: 'information perceived without sound', text: 'Leybaert & LaSasso' },
+        ],
+      },
+      {
+        heading: 'Why CuedData?',
+        text: 'While Cued Speech has demonstrated educational value internationally, Mandarin Cued Speech remains underrepresented in AI research due to the lack of large-scale, standardized datasets.',
+        chatAfter: true, // the founder's question closes the section
+        chat: { who: 'Shi Chengchuan · Founder, Voibook', avatar: 'assets/projects/cueddata/web/story/avatar-shi.png', text: '“Hey Flora, why don’t you build a robot that can do Cued Speech? Then we could collect videos and use them to train AI.”' },
+        thought: { said: true, text: '“Good idea! Let me try.”', avatar: 'assets/projects/cueddata/web/story/avatar-me.png' }, // what I said back, out loud
+      },
+      {
+        heading: 'Design question',
+        quote: 'How can I build a system to rapidly generate large-scale Cued Speech data for educational AI?',
+      },
+      {
+        heading: 'Framework of this project',
+        text: 'The project was developed through three stages: designing and building the hardware system, creating the software system to control and synchronize outputs, and testing and refining the complete pipeline to achieve automated Cued Speech data generation.',
+        flow: ['Hardware Development', 'Test', 'Software Development', 'Test', 'Test', 'Outcome'],
+        textAfter: '<span class="aside">Each test looped back to iterate on the stages before it.</span>',
+      },
+
+      {
+        title: 'Stage 1',
+        heading: 'Challenge 1.1: Building a robot arm for Cued Speech',
+        text: [
+          'How does a hand do Cued Speech? Each syllable is represented by one or two hand shapes (consonants) and a hand position (vowels).',
+          'To reproduce these cues, I first needed to build a robotic hand that could represent different hand shapes and positions.',
+        ],
+      },
+      {
+        columns: 'row', // the three photos, then the arm diagram on the right
+        media: [
+          { src: 'assets/projects/cueddata/web/story/hand-prebuilt.jpg', ratio: '3 / 4', caption: 'I started with a pre-built robotic hand with 5 servo-driven fingers' },
+          { src: 'assets/projects/cueddata/web/story/arm-built.jpg', ratio: '3 / 4', caption: 'Then I built an arm to reach the 5 cue positions around the face' },
+          { src: 'assets/projects/cueddata/web/story/mannequin.jpg', ratio: '3 / 4', caption: 'And bought this mannequin head as the face reference' },
+          { src: 'assets/projects/cueddata/web/story/arm-sketch.jpg', ratio: '526 / 584', fit: 'contain', alt: 'Sketch of the arm: servos, Arduino Uno, PWM driver, laptop and power source' },
+        ],
+      },
+      {
+        columns: 2, // the first tests of the arm, closing challenge 1.1
+        media: [
+          { src: 'assets/projects/cueddata/web/hand-position-testing.mp4', poster: 'assets/projects/cueddata/web/hand-position-testing-poster.jpg', ratio: '16 / 9', caption: 'Hand position testing' },
+          { src: 'assets/projects/cueddata/web/handshape-handposition-testing.mp4', poster: 'assets/projects/cueddata/web/handshape-handposition-testing-poster.jpg', ratio: '16 / 9', caption: 'Handshape + hand position testing' },
+        ],
+      },
+      {
+        heading: 'Challenge 1.2: Teaching the robot to perform Cued Speech',
+        split: true,
+        text: 'Every pinyin input is first parsed into consonants, glides, and vowels, then mapped into synchronized robotic hand shapes and arm positions.',
+        media: [{ src: 'assets/projects/cueddata/web/story/pinyin-flow.jpg', ratio: '2012 / 2821', alt: 'Flowchart: 线 becomes xian, then x - i - an, then x - y - an, then hand 6, hand 8 and position 1, and the robot performs it' }],
+      },
+      {
+        // each column: its heading, its paragraph, then its photo underneath
+        cardLook: 'plain',
+        cards: [
+          {
+            heading: 'Wait, there’s a problem',
+            text: 'The robotic hand could only curl and extend each finger. Though able to do the first 7 shapes, it could not move fingers sideways to achieve a peace sign, which is the 8th hand shape.',
+            media: { src: 'assets/projects/cueddata/web/story/problem-peace.jpg', ratio: '813 / 616' },
+          },
+          {
+            heading: 'Solution',
+            text: 'Instead of breaking the hand and adding another motor, which might interfere with the quality of the current movements, I created a substitute hand shape, which will later be flagged during AI training.',
+            media: { src: 'assets/projects/cueddata/web/story/solution-hand.jpg', ratio: '826 / 624' },
+          },
+        ],
+      },
+      {
+        heading: 'Prototype V1: Robot performing hand gestures',
+        columns: 1, // the two gesture strips one above the other
+        media: [
+          { src: 'assets/projects/cueddata/web/story/v1-cued.jpg', ratio: '1667 / 436', caption: 'Gesture sequence for “Cued Speech”' },
+          { src: 'assets/projects/cueddata/web/story/v1-robot.jpg', ratio: '1667 / 436', caption: 'Gesture sequence for “Robot”' },
+        ],
+      },
+      {
+        chat: { who: 'Power user', avatar: 'assets/projects/cueddata/web/story/avatar-power.png', text: '“The robot hand seems fine, but hand gestures alone are not Cued Speech! They are there to cue lip reading.”' },
+        thought: { text: 'After this feedback, I realized that hand gestures alone could not fully represent Cued Speech. I needed to incorporate synchronized mouth movements to complete the visual cues.', avatar: 'assets/projects/cueddata/web/story/avatar-me.png' },
+      },
+
+      {
+        title: 'Stage 2',
+        heading: 'Challenge 2.1: Synchronizing mouth shapes',
+        split: true,
+        text: [
+          'The feedback re-framed the project: Cued Speech is multi-modal by definition. This next iteration had to synchronize mouth shapes with hand cues.',
+          'The mouth shape animation needs to visualize only the initial and final sounds of each word.',
+          'I made a list of all the mouth shapes needed and took the photos.',
+          'For the next prototype, I extracted the mouth area from each photo.',
+        ],
+        media: [{ src: 'assets/projects/cueddata/web/story/mouth-grid.jpg', ratio: '1168 / 1235', caption: 'Mouth shape visuals labeled by phoneme' }],
+      },
+      {
+        heading: 'Prototype V2: Robot and mouth animation',
+        split: true,
+        text: 'A web-based mouth animation was added, along with a text input interface and a sentence display.',
+        media: [{ src: 'assets/projects/cueddata/web/story/v2-photo.jpg', ratio: '1104 / 614' }],
+      },
+      {
+        chat: { who: 'Me', avatar: 'assets/projects/cueddata/web/story/avatar-me.png', text: 'But now the robot performs in the physical world, while the mouth lives on the screen. How can I unify them?' },
+        thought: { text: 'To unify the system, I decided to display the robot inside the web interface, alongside the mouth animation.', avatar: 'assets/projects/cueddata/web/story/avatar-me.png' },
+      },
+      {
+        heading: 'Challenge 2.2: Building a unified system',
+        split: true,
+        text: [
+          'Using a live camera feed, I integrated the physical robot and mouth animation into a single web interface. The system could now operate as one workflow:',
+          'Users entered Chinese text,<br>the system translated it into synchronized robotic gestures and mouth shapes,<br>and the live camera feed displayed the physical robot alongside the mouth animation.',
+        ],
+        media: [{ src: 'assets/projects/cueddata/web/story/unified-photo.jpg', ratio: '1455 / 930' }],
+      },
+      {
+        heading: 'Challenge 2.3: Automation',
+        split: true,
+        text: [
+          'Automation is necessary in order to scale.',
+          'Currently, generating datasets required manually creating sentences, starting record, organizing files, and labeling data for each sample.',
+          'I automated these steps by connecting LLM-based sentence generation, automatic recording, and metadata generation into one workflow.',
+        ],
+        media: [{ src: 'assets/projects/cueddata/web/story/automation-ui.jpg', ratio: '1689 / 1042', alt: 'The Mandarin Chinese Cued Speech Translation interface' }],
+      },
+      {
+        cardLook: 'workflow', // the two workflows side by side, an arrow from the old to the new
+        cards: [
+          { heading: 'Old workflow', steps: ['Human invents sentence', 'Human turns on record', 'Human sends', 'Hand and mouth executing', 'Check and save recording', 'Rename recording', 'Organize recordings'] },
+          { heading: 'Automated workflow', steps: [{ text: 'AI generates sentence' }, 'Human checks and sends', { text: 'Auto record on' }, 'Hand and mouth executing', { text: 'Auto save' }, { text: 'Auto naming' }, { text: 'Auto generate metadata' }] },
+        ],
+      },
+      {
+        heading: 'Prototype V3: Automated system',
+        split: true,
+        text: [
+          'With a single “Send” click, the generated sentence was sent to the system, automatically triggering the robot performance and recording process.',
+          'Each recording was automatically saved with corresponding metadata.',
+        ],
+        media: [{ src: 'assets/projects/cueddata/web/story/v3-laptop.jpg', ratio: '1698 / 1001', alt: 'Prototype V3 interface on a laptop' }],
+      },
+      {
+        columns: 'row',
+        mediaWidth: '820px',
+        media: [
+          { src: 'assets/projects/cueddata/web/story/v3-setup.jpg', ratio: '1033 / 687' },
+          { src: 'assets/projects/cueddata/web/story/v3-metadata.jpg', ratio: '1231 / 427', fit: 'contain', alt: 'Recordings 000001.webm and 000002.webm with id, sentence, pinyin, translation and timestamp' },
+        ],
+      },
+      {
+        chat: { who: 'Expert · Professor Liu Li', avatar: 'assets/projects/cueddata/web/story/avatar-liu.png', text: '“I see the system works… but why are the robot and mouth still separate?”' },
+        thought: { text: 'This feedback made me finally face the problem: the robot and mouth needed to become one experience.', avatar: 'assets/projects/cueddata/web/story/avatar-me.png' },
+      },
+
+      {
+        title: 'Stage 3',
+        heading: 'Challenge 3: Creating a unified visual system',
+        split: true,
+        media: [{ src: 'assets/projects/cueddata/web/story/c3-photo.jpg', ratio: '1981 / 1190', alt: 'The robotic hand cueing beside a tablet showing a life-size digital face' }],
+        text: 'In this final iteration, to unify the robot and the mouth, I replaced the mannequin with a life-size digital face on a tablet, so hand cues and lip movements share one focal plane.',
+      },
+      {
+        split: true,
+        text: 'To further streamline the workflow, I integrated dataset review into the web interface. Instead of checking recordings in local folders, each generated sample could be reviewed, managed, and deleted directly from the interface.',
+        media: [{ src: 'assets/projects/cueddata/web/story/dataset-ui.jpg', ratio: '2022 / 1087', alt: 'The Dataset page: a list of samples and the selected recording with its metadata' }],
+      },
+
+      {
+        title: 'Final system',
+        heading: 'Production window and setup',
+        columns: 1, // one above the other, each the full column width
+        media: [
+          { src: 'assets/projects/cueddata/web/story/prod-window.jpg', ratio: '2039 / 1450', alt: 'The production window, labelled: live camera, organized dataset, current phoneme display, generate next sentence, user send' },
+        ],
+      },
+      {
+        columns: 2, // the setup, wide and close up, under the window
+        media: [
+          { src: 'assets/projects/cueddata/web/img_3084.jpg', ratio: '3 / 2', alt: 'The production setup: phone camera, robotic hand, digital face on a tablet, and the interface on a laptop' },
+          { src: 'assets/projects/cueddata/web/img_3078.jpg', ratio: '3 / 2', alt: 'Close up: the robotic hand cueing in front of the digital face, the laptop showing the recording' },
+        ],
+      },
+      {
+        heading: 'Final workflow',
+        split: true,
+        text: 'When the user enters or generates a sentence, the system synchronizes robotic gestures, digital facial cues, and phoneme display. Each recording is simultaneously captured, labeled, and organized into a structured training dataset.',
+        media: [{ src: 'assets/projects/cueddata/web/story/final-workflow.jpg?v=2', ratio: '1860 / 1452', width: '520px', alt: 'Workflow: user send, Cued Speech processing, real-time synchronization of phoneme display, physical robot and digital face, unified output, automated data collection, recording, video file and metadata, organized dataset' }],
+      },
+      {
+        heading: 'Test result',
+        bars: {
+          max: 100,
+          valueWidth: '7.5em',
+          rows: [
+            { label: 'Recording pipeline completed', value: 100, display: '50 / 50 (100%)' },
+            { label: 'Gesture–mouth synchronization', value: 84, display: '42 / 50 (84%)' },
+            { label: 'Metadata generated correctly', value: 100, display: '50 / 50 (100%)' },
+            { label: 'Unique sentence generation', value: 92, display: '46 / 50 (92%)' },
+          ],
+        },
+        textAfter: '<span class="aside">Unsuccessful samples were primarily caused by timing delays between the physical robot and digital face, or repeated LLM-generated sentences.</span>',
+      },
+
+      {
+        title: 'More from the process',
         label: 'Interface',
         columns: 2,
+        mediaWidth: '820px',
         media: [
           { src: 'assets/projects/cueddata/web/production-page-demo.mp4?v=2', poster: 'assets/projects/cueddata/web/production-page-demo-poster.jpg?v=2', ratio: '16 / 9', caption: 'Production page demo' },
           { src: 'assets/projects/cueddata/web/data-page-demo.mp4?v=3', poster: 'assets/projects/cueddata/web/data-page-demo-poster.jpg?v=3', ratio: '16 / 9', caption: 'Data page demo' },
@@ -134,34 +341,10 @@ window.PROJECTS = [
       },
       {
         columns: 'row',
+        mediaWidth: '820px',
         media: [
           { src: 'assets/projects/cueddata/web/production-page.png', ratio: '2400 / 1264', caption: 'Production page interface' },
           { src: 'assets/projects/cueddata/web/data-page.png', ratio: '2400 / 1345', caption: 'Data page interface' },
-        ],
-      },
-      {
-        label: 'Early Testing',
-        columns: 2,
-        media: [
-          { src: 'assets/projects/cueddata/web/hand-position-testing.mp4', poster: 'assets/projects/cueddata/web/hand-position-testing-poster.jpg', ratio: '16 / 9', caption: 'Hand position' },
-          { src: 'assets/projects/cueddata/web/handshape-handposition-testing.mp4', poster: 'assets/projects/cueddata/web/handshape-handposition-testing-poster.jpg', ratio: '16 / 9', caption: 'Handshape + hand position' },
-        ],
-      },
-      {
-        label: 'Robot hand',
-        columns: 'row',
-        media: [
-          { src: 'assets/projects/cueddata/web/robothandprocess1.jpg', ratio: '3 / 4' },
-          { src: 'assets/projects/cueddata/web/robothandprocess2.jpg', ratio: '3 / 4' },
-          { src: 'assets/projects/cueddata/web/robothandsketch.png', ratio: '796 / 1016' },
-        ],
-      },
-      {
-        label: 'Data Production Setup',
-        columns: 2,
-        media: [
-          { src: 'assets/projects/cueddata/web/img_3084.jpg', ratio: '3 / 2' },
-          { src: 'assets/projects/cueddata/web/img_3078.jpg', ratio: '3 / 2' },
         ],
       },
     ],
@@ -324,6 +507,221 @@ window.PROJECTS = [
     ],
   },
   {
+    slug: 'vlm-inferential-privacy',
+    title: 'Research: VLM Inferential Privacy Visualization',
+    status: 'Under review', // bubble on the homepage cover
+
+    blurb: 'Exploring design approaches for visualizing and addressing VLM inferential privacy risks.',
+    tags: ['Inferential Privacy', 'Visual Modality', 'Vision-Language Model', 'Design', 'Visualization'],
+    summary:
+      'How can people see and control what AI infers from their surroundings? <br><br> With 13 HCI researchers we elicited a three-dimensional design space, instantiated it as six design options, and evaluated them through speed dating with 100 end users.',
+    preface: 'This page provides a high level overview of ongoing research currently under review. The title and content have been adapted for portfolio presentation and do not reproduce the submitted paper.',
+    meta: {
+      Context: 'Research project supervised by Professor Xin Yi at Tsinghua University',
+      Timeline: 'Jun – Sep 2026',
+      Role: 'Research Assistant, design space elicitation (RQ1)',
+      Status: 'Manuscript under review',
+    },
+    logos: [{ src: 'assets/projects/vlm-inferential-privacy/web/tsinghua-university-logo-freelogovectors.net_.png', alt: 'Tsinghua University', height: 46 }],
+    // the research's own lavender, from the Figma portfolio
+    column: true,
+    tone: '#8a7be0',
+    toneSoft: '#f3f0fd',
+    // Co-authors are left out on purpose while the paper is under review.
+    cover: { src: 'assets/projects/vlm-inferential-privacy/web/inference-example.jpg', position: '60% 50%' },
+    hero: {
+      src: 'assets/projects/vlm-inferential-privacy/web/hero.jpg',
+      ratio: '2400 / 1510',
+      alt: 'A desk scene: a laptop, a mouse and a prescription bottle may reveal a person’s occupation, finances and health. The design intervention tells the user which objects are being analysed and lets them block it.',
+      caption: 'Scenario: a person working from home, with everyday objects visible on the desk.',
+    },
+    sections: [
+      {
+        heading: 'Background',
+        text: 'VLMs in AI glasses and phones see what users see. They can also infer what users never shared, like health, income, or location.',
+        media: [{ src: 'assets/projects/vlm-inferential-privacy/web/illustration.png', ratio: '1589 / 804', width: '720px', alt: 'A person photographs a desk with a pill bottle; the AI infers a health condition, medication and routine.' }],
+      },
+      {
+        heading: 'Related work',
+        list: [
+          { term: 'Inference risks', text: 'LLMs infer personal traits from text, and VLMs even more from images, video, and audio.' },
+          { term: 'User perception', text: 'Users guess model inferences barely above chance, and rewording prompts rarely helps.' },
+          { term: 'Awareness & control', text: 'Nutrition labels, PriviAware, and privacy sliders surface and limit direct data collection.' },
+          { term: 'Privacy design spaces', text: 'Schaub et al. and Feng et al. map notices and choices by timing, channel, and modality.' },
+        ],
+      },
+      {
+        heading: 'Gap',
+        list: [
+          { term: 'Measured, not mitigated', text: 'Benchmarks show what models can infer, but existing mitigations stay manual and text-based.' },
+          { term: 'Built for direct leakage', text: 'Notices, controls, and design spaces miss how harmless details add up to inferences.' },
+        ],
+      },
+      {
+        heading: 'Research question',
+        text: '<span class="tone-big">How can we visualize and control VLM inferential privacy risks effectively across different contexts?</span>',
+      },
+      {
+        heading: 'Research overview',
+        cardCols: 3,
+        cards: [
+          { tag: 'RQ1', heading: 'Eliciting design space', text: 'What design space underpins the visualization and control of VLM inferential privacy risks?', steps: ['Organize workshop', 'Cluster features across designs', 'Elicit design space'] },
+          { tag: 'RQ2', heading: 'Instantiated design options', text: 'What designs can visualize and enable control over VLM inferential privacy risks?', steps: ['Synthesize six design options', 'Draw storyboards', 'Build high-fidelity prototypes'] },
+          { tag: 'RQ3', heading: 'Evaluation across UX aspects', text: 'How do users evaluate these designs across different user experience aspects?', steps: ['Run speed dating', 'Collect ratings and rankings', 'Identify seven design tensions'] },
+        ],
+      },
+
+      {
+        title: 'RQ1: Eliciting the design space',
+        heading: 'Participants',
+        figures: [
+          { value: '13', label: 'HCI researchers' },
+          { value: '4.2 yrs', label: 'avg. research experience' },
+          { value: '6.5', label: 'avg. publications' },
+        ],
+        text: 'We asked each of the 13 participants to propose two designs, collected all 26, and analyzed them together to elicit the design space.',
+      },
+      {
+        heading: 'Study design',
+        split: true,
+        list: [
+          { term: 'Consent', text: 'Confidentiality and the right to withdraw.' },
+          { term: 'Brief', text: 'A booklet with the definition and a reference example.' },
+          { term: 'Design', text: 'Two or more designs each, on any device or modality.' },
+        ],
+        media: [{ src: 'assets/projects/vlm-inferential-privacy/web/ref-glasses.jpg', ratio: '1672 / 1044', caption: 'The booklet’s reference example: smart glasses flag a prescription bottle, and the user can ignore or block the inference.' }],
+      },
+      {
+        heading: 'Collected designs (26 in total)',
+        media: [{ src: 'assets/projects/vlm-inferential-privacy/web/collected.jpg', ratio: '1449 / 705', alt: 'Thumbnails of the collected designs from sessions P1 to P9' }],
+      },
+      {
+        heading: 'Analysis',
+        flow: [
+          { heading: 'Extract', text: 'Extracting the core features of all 26 designs.' },
+          { heading: 'Cluster', text: 'Similar features were grouped bottom-up.' },
+          { heading: 'Refine', text: 'Groups were merged until distinct categories emerged.' },
+          { heading: 'Derive', text: 'Categories became dimensions of the design space.' },
+        ],
+      },
+      {
+        heading: 'Design space',
+        text: 'Clustering the designs bottom-up helped us derive 3 dimensions of the design space.',
+        cardRows: [
+          {
+            lead: 'Visual anchor',
+            cards: [
+              { heading: 'Object', text: 'On the object itself.', media: { src: 'assets/projects/vlm-inferential-privacy/web/ds-object.jpg', ratio: '584 / 328' } },
+              { heading: 'Interface', text: 'In a separate panel.', media: { src: 'assets/projects/vlm-inferential-privacy/web/ds-interface.jpg', ratio: '604 / 336', fit: 'contain' } },
+            ],
+          },
+          {
+            lead: 'Visual depth',
+            cards: [
+              { heading: 'Simple', text: 'Simple label or action.', media: { src: 'assets/projects/vlm-inferential-privacy/web/ds-simple.jpg', ratio: '592 / 392' } },
+              { heading: 'Complex', text: 'Evidence showing inference.', media: { src: 'assets/projects/vlm-inferential-privacy/web/ds-complex.jpg', ratio: '688 / 372' } },
+            ],
+          },
+          {
+            lead: 'Timing',
+            cards: [
+              { heading: 'In-situ', text: 'During capture or use.', media: { src: 'assets/projects/vlm-inferential-privacy/web/ds-insitu.jpg', ratio: '568 / 384' } },
+              { heading: 'Post-situ', text: 'Afterward, periodic review.', media: { src: 'assets/projects/vlm-inferential-privacy/web/ds-postsitu.jpg', ratio: '648 / 380', fit: 'contain' } },
+            ],
+          },
+        ],
+      },
+
+      {
+        title: 'RQ2: Six instantiated design options',
+        heading: 'From dimensions to designs',
+        split: true, // paragraphs on the left, the figure on the right
+        text: [
+          'From the three dimensions elicited in RQ1, we mixed and matched options to create six designs, D1–D6.',
+          'Each design takes one option from every dimension of the design space. Together, the six cover different mixes of where a cue sits, how much it explains, and when it appears. <span class="aside">(D4 sits between simple and complex, so the figure marks it as intermediate.)</span>',
+        ],
+        media: [{ src: 'assets/projects/vlm-inferential-privacy/web/sankey.png', ratio: '1269 / 1047', width: '460px', alt: 'How each design takes one option from visual anchor, visual depth and timing' }],
+      },
+      {
+        heading: 'From designs to storyboards',
+        text: 'We turned the design space into six designs (D1–D6), spanning panel-based, conversational, and in-situ interaction. Each was built as a storyboard and a high-fidelity prototype to test with people in speed dating for RQ3.',
+        cards: [
+          { tag: 'D1', heading: 'Central Risk List', text: 'After a walk past a clinic, your phone lists what AI guessed. You delete what’s too personal.', media: { src: 'assets/projects/vlm-inferential-privacy/web/d1.jpg', ratio: '1881 / 515' } },
+          { tag: 'D2', heading: 'Conversational Control', text: 'You ask for help at home, and the assistant shares what it inferred. You tell it what to forget.', media: { src: 'assets/projects/vlm-inferential-privacy/web/d2.jpg', ratio: '1919 / 546' } },
+          { tag: 'D3', heading: 'Marked Clues + Side Explanation', text: 'Your camera marks a pill box and a late-night clock, explains the risk, and you blur them.', media: { src: 'assets/projects/vlm-inferential-privacy/web/d3.jpg', ratio: '1796 / 471' } },
+          { tag: 'D4', heading: 'Step-by-Step Timeline', text: 'Your glasses piece days of moments into one guess. You tap the step that gave too much away.', media: { src: 'assets/projects/vlm-inferential-privacy/web/d4.jpg', ratio: '1755 / 442' } },
+          { tag: 'D5', heading: 'Contextual Lightweight Hint', text: 'Walking down the street, you spot small icons by risky things. Tap one, or simply keep going.', media: { src: 'assets/projects/vlm-inferential-privacy/web/d5.jpg', ratio: '2038 / 549' } },
+          { tag: 'D6', heading: 'In-place Risk Action', text: 'At your desk, a card opens right on the object. You protect it and watch the risk update.', media: { src: 'assets/projects/vlm-inferential-privacy/web/d6.jpg', ratio: '1889 / 585' } },
+        ],
+      },
+
+      {
+        title: 'RQ3: Speed dating with end users',
+        heading: 'How do users evaluate these designs across different user experience aspects?',
+        flow: ['Storyboard', 'Prototype', 'Privacy action', 'Rate 6 UX aspects', 'Rank the 3'],
+        textAfter: 'Each of 100 Prolific users (U.S./U.K.) evaluated 3 random designs in counterbalanced order.',
+      },
+      {
+        heading: 'Participants',
+        figures: [
+          { value: '100', label: 'participants' },
+          { value: '54 / 46', label: 'male / female' },
+          { value: '40.9', label: 'mean age' },
+          { value: '76%', label: 'live in the U.K.' },
+        ],
+        bars: {
+          caption: 'Final ranking: mean rank out of 3, lower is better',
+          worst: 2.5, // bars measure the distance from a rank of 2.5, so the best design has the longest bar
+          rows: [
+            { label: 'D3 Marked Clues + Side Explanation', value: 1.68 },
+            { label: 'D1 Central Risk List', value: 1.85 },
+            { label: 'D4 Step-by-Step Timeline', value: 2.11 },
+            { label: 'D5 Contextual Lightweight Hint', value: 2.13 },
+            { label: 'D2 Conversational Control', value: 2.16 },
+            { label: 'D6 In-place Risk Action', value: 2.21 },
+          ],
+        },
+      },
+      {
+        heading: 'Findings',
+        text: [
+          'No significant differences among the six designs on any rating.',
+          'D3 ranked best, followed by D1.',
+          'Trust in automation predicted higher control, understanding, trust, and overall rating.',
+          'Privacy concern predicted higher relevance and understanding.',
+        ],
+      },
+      {
+        heading: 'Seven design tensions',
+        numbered: [
+          'Spatial grounding vs. visual clutter',
+          'Explanatory depth vs. operational efficiency',
+          'Automated protection vs. user-adjustable criteria',
+          'Immediate warnings vs. task interruption',
+          'Centralized overview vs. in-image grounding',
+          'Risk awareness vs. actionable protection',
+          'Default protection vs. item-level review',
+        ],
+      },
+      {
+        heading: 'Discussion',
+        text: [
+          'Decouple perception from auditing: light in-situ cues now, explanations in a later review.',
+          'Trust can backfire through automation bias or alert fatigue.',
+          'Detect and sanitize on-device, before frames reach the cloud.',
+        ],
+      },
+      {
+        heading: 'Contribution',
+        text: [
+          'A design space for VLM inferential privacy, built around visual anchor, visual depth, and timing.',
+          'Six representative designs, built as storyboards and high-fidelity prototypes, that give HCI practitioners ways to mitigate these risks.',
+          'Empirical insights into the tensions among cognitive load, explanatory depth, and user agency, and how spatial grounding and trust shape users’ mental models.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'literal-language-machine',
     title: 'Literal Language Machine (LLM)',
     blurb: 'Little worker picking out tokens all day',
@@ -376,35 +774,6 @@ window.PROJECTS = [
       //     { src: 'assets/projects/literal-language-machine/web/vid1.mp4', poster: 'assets/projects/literal-language-machine/web/vid1-poster.jpg' },
       //   ],
       // },
-    ],
-  },
-  {
-    slug: 'vlm-inferential-privacy',
-    title: 'Research: VLM Inferential Privacy Visualization',
-    status: 'Under review', // bubble on the homepage cover
-
-    blurb: 'Exploring design approaches for visualizing and addressing VLM inferential privacy risks.',
-    tags: ['Research', 'HCI', 'Privacy', 'AI'],
-    summary: 'How can we effectively visualize and address VLM inferential privacy risks across different contexts?',
-    preface: 'This page provides a high level overview of ongoing research currently under review. The title and content have been adapted for portfolio presentation and do not reproduce the submitted paper.',
-    meta: {
-      Year: '2026',
-      Research: 'Conference submission',
-      'My role': 'Eliciting Design Space',
-      Status: 'Under review',
-    },
-    // Kept to introductory material only while the paper is under anonymous review.
-    cover: { src: 'assets/projects/vlm-inferential-privacy/web/inference-example.jpg', position: '60% 50%' },
-    hero: false,
-    sections: [
-      {
-        label: 'Background',
-        text: 'VLM inferential privacy risks arise when sensitive personal attributes can be inferred from visual contexts through VLM reasoning. These risks are difficult to address because the inference process can be opaque and difficult to understand.',
-      },
-      {
-        label: 'Gap',
-        text: 'Existing research has benchmarked inferential privacy risks and shown that users are often unaware of them. However, practical methods and tools for addressing these risks remain limited, with existing defenses primarily manual and text based.',
-      },
     ],
   },
 

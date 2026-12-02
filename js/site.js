@@ -125,4 +125,20 @@
     );
     videos.forEach((v) => io.observe(v));
   }
+
+  /* ---------- Message bubbles --------------------------------------------
+     Each feedback message comes in from the left and my thought from the right, like new
+     messages arriving. They leave again once scrolled off, so they arrive every time you pass. */
+
+  const chats = document.querySelectorAll('[data-chat]');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach(({ target, isIntersecting }) => target.classList.toggle('is-in', isIntersecting)),
+      { rootMargin: '0px 0px -10% 0px' }
+    );
+    chats.forEach((c) => {
+      c.classList.add('chat--wait');
+      seen.observe(c);
+    });
+  }
 })();

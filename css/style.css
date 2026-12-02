@@ -827,13 +827,11 @@ img, video {
   text-underline-offset: 3px;
 }
 
-/* Design question: large, on a soft rounded panel */
+/* Design question: large light italic, no panel, so it stands out quietly */
 .block__body .quote {
-  padding: clamp(24px, 3vw, 40px);
-  border-radius: 18px;
-  background: linear-gradient(135deg, #f5f5f7, #fbfbfd);
-  font: 700 clamp(22px, 2.2vw, 30px)/1.3 var(--sans);
-  letter-spacing: -0.02em;
+  max-width: 30em;
+  font: italic 300 clamp(22px, 2.1vw, 28px)/1.35 var(--sans);
+  letter-spacing: -0.015em;
 }
 
 /* A cited figure: the number the same grey and size as the sentence it starts */
@@ -1220,3 +1218,536 @@ a.pop,
 }
 
 a.pop:hover { color: #c73b70; }
+
+/* ---------- Research-style blocks: figures, flows, cards, bars, numbered list ----------
+   They take the project's own accent (--tone / --tone-soft, set from `tone` in content.js). */
+
+.project { --tone: var(--accent); --tone-soft: var(--ph); }
+
+/* big numbers in a row, a light grey label under each */
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(28px, 3.6vw, 56px);
+  margin: 6px 0 1.4em;
+}
+
+.block__body p + .figures { margin-top: 1.4em; }
+
+.figures__item { display: grid; row-gap: 2px; }
+
+.figures__value {
+  font: 700 clamp(28px, 2.8vw, 36px)/1.1 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--tone);
+}
+
+.figures__label {
+  font: italic 300 14px/1.4 var(--sans);
+  color: var(--muted);
+}
+
+/* steps on soft tiles, arrows between */
+.flow {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin: 1.2em 0;
+  padding: 0;
+  list-style: none;
+}
+
+.block__body p + .flow { margin-top: 1.4em; }
+
+.flow__step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  row-gap: 6px;
+  padding: 16px 16px 18px;
+  border-radius: 16px;
+  background: var(--tone-soft);
+}
+
+.flow__step b { font: 700 16px/1.3 var(--sans); }
+
+.flow__step span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+
+.flow__step--short { flex: 1 1 auto; align-content: center; text-align: center; padding: 12px 14px; }
+.flow__step--short b { font-weight: 400; }
+
+.flow__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--tone);
+}
+
+.flow__arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 700px) {
+  .flow { flex-direction: column; }
+  .flow__arrow svg { transform: rotate(90deg); }
+}
+
+/* tinted rounded panels, two or three to a row */
+.cards {
+  display: grid;
+  gap: var(--media-gap);
+  margin-top: 1.4em;
+}
+
+.block__body:has(> .cards) { max-width: none; } /* cards use the full width, like a row of images */
+.block__body:has(> .cards) > p,
+.block__body:has(> .cards) > h3 { max-width: 54em; }
+
+.cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(16px, 1.6vw, 22px);
+  border-radius: 18px;
+  background: var(--tone-soft);
+  min-width: 0;
+}
+
+.card .card__media { margin: 0 0 10px; }
+.card .card__media .media__frame { border-radius: 10px; overflow: hidden; }
+
+.card__tag {
+  font: 700 22px/1 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--tone);
+}
+
+.block__body .card__heading {
+  margin: 4px 0 0;
+  font: 700 18px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+}
+
+.block__body .card__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #6e6e73;
+}
+
+.card__steps {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.card__steps li {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .cards--3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .cards--2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* a one-series ranking: label, rounded bar on a soft track, value */
+.bars {
+  display: grid;
+  row-gap: 8px;
+  margin: 1.4em 0 0;
+}
+
+.bars__caption {
+  margin-bottom: 4px;
+  font: italic 300 14px/1.4 var(--sans);
+  color: var(--muted);
+}
+
+.bars__row {
+  display: grid;
+  grid-template-columns: minmax(0, 18em) minmax(0, 1fr) var(--bars-value, 3em);
+  align-items: center;
+  column-gap: 14px;
+  font-size: 15px;
+}
+
+.bars__track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--tone-soft);
+  overflow: hidden;
+}
+
+.bars__bar {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--tone);
+}
+
+.bars__value { font-variant-numeric: tabular-nums; color: #6e6e73; }
+
+@media (max-width: 560px) {
+  .bars__row { grid-template-columns: minmax(0, 1fr) var(--bars-value, 3em); row-gap: 4px; }
+  .bars__label { grid-column: 1 / -1; }
+}
+
+/* numbered list: big accent numbers */
+.numbered {
+  display: grid;
+  row-gap: 10px;
+  margin: 1em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numbered li {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  align-items: baseline;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.numbered__n {
+  font: 700 22px/1 var(--sans);
+  color: var(--tone);
+}
+
+/* the research question: big, in the project's accent */
+.block__body .tone-big {
+  font: 700 clamp(22px, 2.2vw, 28px)/1.3 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--tone);
+}
+
+/* a name on the left, two option cards beside it (e.g. the research's design space) */
+.block__body:has(> .card-rows) { max-width: none; }
+.block__body:has(> .card-rows) > p { max-width: 54em; }
+
+.card-rows {
+  display: grid;
+  row-gap: clamp(20px, 2vw, 28px);
+  margin-top: 1.4em;
+}
+
+/* the dimension name: big and bold; its two options beside it, small, no panel, a big thin slash between */
+.card-rows__row {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 220px) auto minmax(0, 220px);
+  justify-content: start; /* leftover width stays at the end, not around the slash */
+  column-gap: clamp(16px, 1.8vw, 28px);
+  align-items: center;
+}
+
+.block__body .card-rows__lead {
+  font: 700 clamp(20px, 1.9vw, 24px)/1.2 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.card-rows .card { padding: 0; gap: 2px; background: none; border-radius: 0; }
+.card-rows .card .card__media { margin-bottom: 8px; }
+.card-rows .card .media__frame { aspect-ratio: 16 / 10 !important; } /* the same size for every example */
+.card-rows .card__heading { font-size: 15px; }
+.card-rows .card__text { font-size: 13px; }
+
+.card-rows__or {
+  font: 200 clamp(56px, 5vw, 80px)/1 var(--sans);
+  color: var(--ph-ink);
+  padding-bottom: 36px; /* sit level with the pictures, not the captions */
+}
+
+@media (max-width: 700px) {
+  .card-rows__row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); justify-content: stretch; row-gap: 10px; column-gap: 10px; }
+  .card-rows__lead { grid-column: 1 / -1; }
+  .card-rows__or { font-size: 44px; }
+}
+
+/* in a split section, a list stacks into one column */
+.block--split .qa { grid-template-columns: minmax(0, 1fr); }
+
+/* feedback as a message bubble, as in the portfolio */
+.chat {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 4px 0 1.2em;
+  max-width: 40em;
+}
+
+.block__body p + .chat { margin-top: 1.4em; }
+
+.chat__avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.chat__body { display: grid; row-gap: 4px; min-width: 0; }
+
+.chat__who {
+  padding-left: 14px;
+  font: italic 300 13px/1.4 var(--sans);
+  color: var(--muted);
+}
+
+.chat__bubble {
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 22px 22px 22px 6px;
+  background: #1e88f5;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* a highlighted step, e.g. what the automated workflow took over */
+.card__steps li.is-hi { color: var(--tone); font-weight: 700; }
+
+.bars + p,
+.flow + p,
+.cards + p { margin-top: 1em; }
+
+/* stat cards: the number leads, big */
+.cards--stat .card { padding: 18px 20px 20px; gap: 4px; }
+.cards--stat .card__tag { font-size: clamp(36px, 3.4vw, 48px); letter-spacing: -0.03em; }
+.cards--stat .card__heading { font-size: 16px; font-weight: 400; line-height: 1.35; }
+.cards--stat .card__text { font: italic 300 13px/1.4 var(--sans); color: var(--muted); }
+
+/* compact step lists */
+.card__steps { gap: 6px; }
+.card__steps li { padding: 8px 12px; font-size: 14px; }
+.cards--narrow { max-width: 720px; }
+
+/* One reading width for the whole page (project.column): text, pictures, cards and the hero all
+   stop at the same right edge. Only a section marked wide (e.g. a row of prototype pictures) uses the full width. */
+.project--column { --col: 864px; }
+.project--column > .block,
+.project--column > .project__hero,
+.project--column > .project__head { max-width: var(--col); }
+.project--column > .block--wide { max-width: none; }
+.project--column .block__body { max-width: none; }
+
+/* text above each picture, in columns (e.g. problem / solution) */
+.cards--plain .card { padding: 0; background: none; border-radius: 0; gap: 6px; }
+.cards--plain .card .card__media { order: 3; margin: 10px 0 0; }
+.cards--plain .card__heading { font-size: 17px; }
+.cards--plain .card__text { font-size: 16px; }
+
+/* split sections on column pages: the title spans the full width, text and picture start level beneath it */
+.block--head-above .block__head { grid-column: 1 / -1; margin-bottom: 4px; }
+.block--head-above .block__head h3 { margin-bottom: 0; }
+.block--head-above .block__head .block__title + h3,
+.block--head-above .block__head .label + h3 { margin-top: 10px; }
+@media (min-width: 861px) {
+  .block--split.block--head-above .block__text + .block__media { margin-top: 0; }
+  .block--head-above .block__head { margin-bottom: 14px; }
+}
+.block--head-above .block__text .block__body > p:first-child { margin-top: -0.3em; } /* cap height level with the picture top */
+
+/* understated stat cards */
+.cards--stat .card { padding: 12px 16px 14px; gap: 2px; border-radius: 14px; }
+.cards--stat .card__tag { font-size: 24px; letter-spacing: -0.02em; }
+.cards--stat .card__heading { font-size: 14px; }
+.cards--stat .card__text { font-size: 12px; }
+
+/* stat cards: three small cards, everything centred */
+.cards--stat {
+  grid-template-columns: repeat(3, minmax(0, 210px));
+  justify-content: center;
+}
+.cards--stat .card { align-items: center; text-align: center; }
+@media (max-width: 860px) {
+  .cards--stat { grid-template-columns: minmax(0, 260px); }
+}
+
+/* a stage title opens a new part of the page: room above, the challenge heading close beneath */
+.project--column .block__title { margin: clamp(32px, 4vw, 56px) 0 2px; }
+.project--column .block__text { row-gap: 6px; }
+.project--column .block__text + .block__media--row,
+.project--column .block:not(:has(.block__text)):has(.block__media--row) { margin-top: 24px; }
+
+/* two workflows side by side, the full width, an arrow from old to automated */
+.cards--workflow {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 28px);
+}
+.cards--workflow .card { padding: 0; background: none; border-radius: 0; align-self: start; }
+.block__body .cards--workflow .card__heading { margin: 0 0 4px; text-align: center; font-size: 17px; }
+.cards--workflow .card__steps { gap: 26px; margin-top: 8px; }
+.cards--workflow .card__steps li {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f5f5f7;
+  text-align: center;
+}
+.cards--workflow .card__steps li.is-hi { background: var(--tone-soft); }
+.cards--workflow .card__steps li + li::before { /* the arrow down to this step */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -23px;
+  width: 14px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20' fill='none' stroke='%23b8b8bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 2v15M2.5 12.5L7 17l4.5-4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cards__vs { display: grid; place-items: center; color: var(--tone); }
+.cards__vs svg {
+  width: clamp(28px, 3vw, 40px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 560px) {
+  .cards--workflow { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .cards__vs svg { transform: rotate(90deg); }
+}
+
+/* a message arriving: the feedback slides in from the left, my thought from the right (site.js replays it each pass) */
+.chat--wait { --in-ease: cubic-bezier(0.22, 1.25, 0.4, 1); }
+.chat--wait .chat__avatar,
+.chat--wait .chat__who,
+.chat--wait .chat__bubble,
+.chat--wait .thought__avatar,
+.chat--wait .thought__who,
+.chat--wait .thought__bubble,
+.chat--wait .thought__dots i {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.9s var(--in-ease);
+}
+.chat.chat--wait .chat__bubble { transform: translateX(-48px) scale(0.9); transform-origin: 0 100%; }
+.chat.chat--wait .chat__avatar,
+.chat.chat--wait .chat__who { transform: translateX(-24px); }
+.thought.chat--wait .thought__bubble { transform: translateX(48px) scale(0.9); transform-origin: 100% 100%; }
+.thought.chat--wait .thought__avatar,
+.thought.chat--wait .thought__who,
+.thought.chat--wait .thought__dots i { transform: translateX(24px); }
+.chat--wait.is-in :is(.chat__avatar, .chat__who, .chat__bubble, .thought__avatar, .thought__who, .thought__bubble, .thought__dots i) {
+  opacity: 1;
+  transform: none;
+}
+.chat--wait.is-in .chat__bubble { transition-delay: 0.15s; }
+/* the thought forms after the message: the little bubbles rise from my face, then the cloud */
+.chat--wait.is-in .thought__dots i:nth-child(3) { transition-delay: 0.3s; }
+.chat--wait.is-in .thought__dots i:nth-child(2) { transition-delay: 0.42s; }
+.chat--wait.is-in .thought__dots i:nth-child(1) { transition-delay: 0.54s; }
+.chat--wait.is-in .thought__who,
+.chat--wait.is-in .thought__bubble { transition-delay: 0.68s; }
+.chat--wait.is-in.thought--said .thought__who,
+.chat--wait.is-in.thought--said .thought__bubble { transition-delay: 0.15s; }
+
+/* my thought in reply: on the right, a soft cloud with little bubbles trailing down to my face */
+.chat + .thought,
+.thought { margin-top: clamp(28px, 3vw, 40px); }
+.thought {
+  --cloud: #f0f0f3;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 6px;
+  margin-left: auto;
+  max-width: 50em; /* a little longer than the blue messages */
+}
+.thought__body { display: grid; row-gap: 4px; min-width: 0; justify-items: end; }
+.thought__who {
+  margin-bottom: 18px; /* clear of the cloud's ovals */
+  padding-right: 18px;
+  font: italic 300 13px/1.4 var(--sans);
+  color: var(--muted);
+}
+.thought__bubble {
+  position: relative;
+  isolation: isolate; /* the bumps sit behind the text */
+  padding: 18px 30px;
+  border-radius: 36px;
+  background: var(--cloud);
+}
+/* the cloud: a handful of big ovals overlapping the rounded panel, poking out around its edge */
+.thought__bubble::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -18px -16px;
+  --o: radial-gradient(closest-side, var(--cloud) 98%, #0000) no-repeat;
+  background:
+    var(--o) 6% 0 / 30% 62%,     /* top row, left to right */
+    var(--o) 34% 0 / 38% 72%,
+    var(--o) 66% 0 / 34% 66%,
+    var(--o) 94% 6% / 26% 60%,
+    var(--o) 0 52% / 22% 78%,    /* the two ends */
+    var(--o) 100% 54% / 20% 72%,
+    var(--o) 10% 100% / 32% 60%, /* bottom row */
+    var(--o) 40% 100% / 36% 66%,
+    var(--o) 70% 100% / 34% 62%,
+    var(--o) 93% 96% / 24% 56%;
+}
+.block__body .thought__bubble p {
+  font: italic 300 17px/1.55 var(--sans);
+  color: #1d1d1f;
+}
+.thought__dots { /* three little bubbles, shrinking towards my face */
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 44px;
+  margin-left: 12px;
+}
+.thought__dots i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--cloud);
+}
+.thought__dots i:nth-child(1) { width: 17px; height: 17px; left: 0; top: 0; }
+.thought__dots i:nth-child(2) { width: 11px; height: 11px; left: 15px; top: 21px; }
+.thought__dots i:nth-child(3) { width: 7px; height: 7px; right: 0; bottom: 3px; }
+
+/* something I said out loud: a plain speech bubble, its corner pointing to me */
+.thought--said { gap: 12px; }
+.thought--said .thought__who { margin-bottom: 0; padding-right: 14px; }
+.thought--said .thought__bubble {
+  padding: 12px 18px;
+  border-radius: 22px 22px 6px 22px;
+  background: #e9e9eb;
+}
+.thought--said .thought__bubble::before { content: none; }
+.block__body .thought--said .thought__bubble p { font: 400 17px/1.5 var(--sans); }
+.thought__avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+@media (max-width: 560px) {
+  .thought__avatar { width: 36px; height: 36px; }
+}

@@ -208,6 +208,96 @@
   const List = (items) =>
     `<dl class="qa">${items.map((q) => `<div><dt>${esc(q.term)}</dt><dd>${q.text}</dd></div>`).join('')}</dl>`;
 
+  // figures: [{ value: '13', label: 'HCI researchers' }, …] — big numbers in a row
+  const Figures = (items) =>
+    `<div class="figures">${items
+      .map((f) => `<div class="figures__item"><span class="figures__value">${esc(f.value)}</span><span class="figures__label">${f.label}</span></div>`)
+      .join('')}</div>`;
+
+  // flow: ['Storyboard', …] or [{ heading, text }, …] — steps on soft tiles with arrows between
+  const arrow = '<span class="flow__arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>';
+  const Flow = (steps) =>
+    `<ol class="flow">${steps
+      .map((st, i) => {
+        const t = typeof st === 'string' ? { heading: st } : st;
+        return `${i ? arrow : ''}<li class="flow__step${t.text ? '' : ' flow__step--short'}"><b>${t.heading}</b>${t.text ? `<span>${t.text}</span>` : ''}</li>`;
+      })
+      .join('')}</ol>`;
+
+  // cards: [{ tag, heading, text, steps: [...], media }, …] — tinted rounded panels; cardCols: 2 or 3
+  const Card = (c) => `
+    <div class="card">
+      ${c.media ? Media(c.media, { className: 'card__media' }) : ''}
+      ${c.tag ? `<span class="card__tag">${esc(c.tag)}</span>` : ''}
+      ${c.heading ? `<h4 class="card__heading">${c.heading}</h4>` : ''}
+      ${c.text ? `<p class="card__text">${c.text}</p>` : ''}
+      ${
+        c.steps // a step can be { text, hi: true } to highlight it (e.g. what became automatic)
+          ? `<ol class="card__steps">${c.steps
+              .map((x) => (typeof x === 'object' ? `<li class="is-hi">${x.text}</li>` : `<li>${x}</li>`))
+              .join('')}</ol>`
+          : ''
+      }
+    </div>`;
+  // look 'workflow': step lists joined by arrows, with a big arrow from the first list to the second
+  const wfArrow = '<span class="cards__vs" aria-label="becomes"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>';
+  const Cards = (cards, cols, look) =>
+    `<div class="cards cards--${cols || 2}${look ? ` cards--${look}` : ''}">${cards.map(Card).join(look === 'workflow' ? wfArrow : '')}</div>`;
+  // cardRows: [{ lead: 'Visual anchor', cards: [...] }, …] — a name on the left, its cards beside it, one row each
+  const CardRows = (rows) =>
+    `<div class="card-rows">${rows
+      .map((r) => `<div class="card-rows__row"><p class="card-rows__lead">${esc(r.lead)}</p>${r.cards.map(Card).join('<span class="card-rows__or" aria-hidden="true">/</span>')}</div>`)
+      .join('')}</div>`;
+
+  // bars: { caption, rows: [{ label, value, display }], worst } — one-series ranking, longer = better (value lower is better)
+  //       { caption, rows, max: 100 } — plain shares instead: bar = value / max
+  const Bars = (b) => {
+    const best = Math.min(...b.rows.map((r) => r.value));
+    const span = b.worst - best;
+    const pct = (v) => (b.max ? (v / b.max) * 100 : Math.max(6, ((b.worst - v) / span) * 100));
+    return `
+      <figure class="bars"${b.valueWidth ? ` style="--bars-value:${esc(b.valueWidth)}"` : ''}>
+        ${b.caption ? `<figcaption class="bars__caption">${b.caption}</figcaption>` : ''}
+        ${b.rows
+          .map(
+            (r) => `<div class="bars__row" title="${esc(r.label)}: ${esc(r.value)}">
+              <span class="bars__label">${r.label}</span>
+              <span class="bars__track"><span class="bars__bar" style="width:${pct(r.value).toFixed(1)}%"></span></span>
+              <span class="bars__value">${esc(r.display || r.value)}</span>
+            </div>`
+          )
+          .join('')}
+      </figure>`;
+  };
+
+  // chat: { who: 'Shi Chengchuan · Founder, Voibook', text, avatar } — feedback shown as a message bubble
+  const Chat = (c) => `
+    <figure class="chat" data-chat>
+      ${c.avatar ? `<img class="chat__avatar" src="${esc(c.avatar)}" alt="">` : ''}
+      <div class="chat__body">
+        <figcaption class="chat__who">${esc(c.who)}</figcaption>
+        <blockquote class="chat__bubble">${c.text}</blockquote>
+      </div>
+    </figure>`;
+
+  // thought: { text, avatar, who, said } — my reply to a message, coming in from the right:
+  //   a cloud with little bubbles trailing to my face, or with said: true a plain speech bubble (something I said out loud)
+  const Thought = (t) => `
+    <figure class="thought${t.said ? ' thought--said' : ''}" data-chat>
+      <div class="thought__body">
+        <figcaption class="thought__who">${esc(t.who || (t.said ? 'Me' : 'My thought'))}</figcaption>
+        <div class="thought__bubble">${[].concat(t.text).map((x) => `<p>${x}</p>`).join('')}</div>
+      </div>
+      ${t.said ? '' : '<span class="thought__dots" aria-hidden="true"><i></i><i></i><i></i></span>'}
+      ${t.avatar ? `<img class="thought__avatar" src="${esc(t.avatar)}" alt="">` : ''}
+    </figure>`;
+
+  // numbered: ['Spatial grounding vs. visual clutter', …] — a list with big numbers
+  const Numbered = (items) =>
+    `<ol class="numbered">${items
+      .map((t, i) => `<li><span class="numbered__n">${String(i + 1).padStart(2, '0')}</span><span>${t}</span></li>`)
+      .join('')}</ol>`;
+
   // justified row: same height, each item keeps its full shape (set `ratio` on every item)
   const Row = (media) =>
     media
@@ -221,24 +311,39 @@
     const paras = [].concat(s.text || []);
     const after = [].concat(s.textAfter || []);
     const below = [].concat(s.textBelow || []);
-    const hasText = s.label || s.heading || paras.length || s.quote || s.stat || s.list || s.table || s.note;
+    const hasText =
+      s.label || s.heading || paras.length || s.quote || s.stat || s.list || s.table || s.note ||
+      s.figures || s.flow || s.cards || s.cardRows || s.bars || s.numbered || s.chat || s.thought;
     const media = s.media || [];
+    const mw = s.mediaWidth ? ` style="max-width:${esc(s.mediaWidth)}"` : ''; // keep a row of pictures modest, e.g. '760px'
     return `
-      <section class="block${s.split ? ' block--split' : ''}">
+      <section class="block${s.split ? ' block--split' : ''}${s.headAbove ? ' block--head-above' : ''}${s.wide ? ' block--wide' : ''}">
+        ${
+          s.headAbove // titles run the full width above the text and picture, so both start level underneath
+            ? `<div class="block__head block__body">
+                 ${s.title ? `<h2 class="block__title">${esc(s.title)}</h2>` : ''}
+                 ${s.label ? `<p class="label">${esc(s.label)}</p>` : ''}
+                 ${s.heading ? `<h3>${s.heading}</h3>` : ''}
+               </div>`
+            : ''
+        }
         ${
           hasText
             ? `<div class="block__text">
-                 ${s.title ? `<h2 class="block__title">${esc(s.title)}</h2>` : '' /* a big title that opens a run of sections */}
-                 ${s.label ? `<p class="label">${esc(s.label)}</p>` : ''}
+                 ${s.title && !s.headAbove ? `<h2 class="block__title">${esc(s.title)}</h2>` : '' /* a big title that opens a run of sections */}
+                 ${s.label && !s.headAbove ? `<p class="label">${esc(s.label)}</p>` : ''}
                  <div class="block__body">
                    ${(() => {
                      const tall = s.beside && s.beside.tall; // the picture runs from the heading down, beside every part of the text
                      const head =
-                       (s.heading ? `<h3>${s.heading}</h3>` : '') + /* HTML allowed */
+                       (s.heading && !s.headAbove ? `<h3>${s.heading}</h3>` : '') + /* HTML allowed */
                        (s.stat && !s.statAfter ? Stat(s.stat) : ''); // statAfter: the figure closes the section instead
                      const ps = paras.map((t) => `<p>${t}</p>`).join('') + (s.stat && s.statAfter ? Stat(s.stat) : '');
                      const short = s.beside && s.beside.short; // a small picture beside the paragraphs only, exactly as tall as them
                      const flow = // the paragraphs and what follows them in the text column
+                       (s.chat && !s.chatAfter ? Chat(s.chat) : '') + // feedback first, then what it led to
+                       (s.thought && !s.chatAfter ? Thought(s.thought) : '') + // and my reply, from the right
+                       (s.figures && !s.figuresAfter ? Figures(s.figures) : '') +
                        (s.textPair // paragraphs side by side, two to a row
                          ? `<div class="text-pair">${ps}</div>`
                          : short
@@ -247,7 +352,15 @@
                        (s.quote ? `<p class="quote">${s.quote}</p>` : '') +
                        (s.list ? List(s.list) : '') +
                        (s.table ? GapTable(s.table) : '') +
+                       (s.flow ? Flow(s.flow) : '') +
+                       (s.numbered ? Numbered(s.numbered) : '') +
+                       (s.figures && s.figuresAfter ? Figures(s.figures) : '') +
+                       (s.bars ? Bars(s.bars) : '') +
                        after.map((t) => `<p>${t}</p>`).join('') +
+                       (s.chat && s.chatAfter ? Chat(s.chat) : '') +
+                       (s.thought && s.chatAfter ? Thought(s.thought) : '') +
+                       (s.cards ? Cards(s.cards, s.cardCols, s.cardLook) : '') + // cardLook: 'stat' for big numbers
+                       (s.cardRows ? CardRows(s.cardRows) : '') +
                        [].concat(s.then || []) // more headed parts in the same text column, e.g. to share one picture
                          .map((t) => `<h3 class="then">${t.heading}</h3>${[].concat(t.text || []).map((x) => `<p>${x}</p>`).join('')}`)
                          .join('');
@@ -267,8 +380,8 @@
         ${
           media.length
             ? s.columns === 'row'
-              ? `<div class="block__media block__media--row">${Row(media)}</div>`
-              : `<div class="block__media cols-${s.columns || 1}">${media.map((m) => Media(m)).join('')}</div>`
+              ? `<div class="block__media block__media--row"${mw}>${Row(media)}</div>`
+              : `<div class="block__media cols-${s.columns || 1}"${mw}>${media.map((m) => Media(m)).join('')}</div>`
             : ''
         }
         ${
@@ -284,7 +397,7 @@
     const hero = p.hero === false ? null : p.hero || p.cover || {}; // hero: false → page starts with the sections
 
     return `
-      <article class="project">
+      <article class="project${p.column ? ' project--column' : ''}"${p.tone ? ` style="--tone:${esc(p.tone)};--tone-soft:${esc(p.toneSoft || '#f5f5f7')}"` : '' /* the project's own accent for figures, cards and bars */}>
         <header class="project__head">
           <div class="project__titlerow">
             <h1 class="project__title">${
@@ -334,7 +447,7 @@
             : ''
         }
 
-        ${(p.sections || []).map(Section).join('')}
+        ${(p.sections || []).map((s) => Section(p.column && s.split ? { ...s, headAbove: true } : s)).join('')}
 
         ${Footer()}
       </article>`;
