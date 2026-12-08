@@ -174,6 +174,17 @@ img, video {
   margin-top: var(--name-gap); /* lines up with the top of the project grid */
 }
 
+/* private versions only (window.EDITIONS): a few lines about me under the name */
+.identity__intro {
+  max-width: 26em;
+  margin-bottom: 24px;
+  font: 400 15px/1.5 var(--sans);
+}
+
+.identity__intro p + p {
+  margin-top: 0.8em;
+}
+
 .identity__focus li {
   font: 300 14px/1.6 var(--sans);
   color: var(--muted);
@@ -629,6 +640,13 @@ img, video {
   line-height: 1.5;
 }
 
+/* links in the details table (e.g. CuedKit's GitHub): same colour as the text, underlined so they read as clickable */
+.project__meta dd a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
 /* Page reader: a row of page previews on top, the current page large below.
    No arrows or counters — the bright thumbnail and its marker show where you are. */
 .reader__hint {
@@ -951,6 +969,12 @@ img, video {
 .gap--pink .gap__icon--yes { stroke: #3f9d5d; }
 .gap--pink .gap__icon--no { stroke: #e3aab6; }
 
+/* nude version: the colour of CuedKit's printed hand (#e0bca6), green ticks */
+.gap--nude tbody tr > * { background: #fbf6f2; }
+.gap--nude tbody .gap__highlight > * { background: #f3e0d4; }
+.gap--nude .gap__icon--yes { stroke: #3f9d5d; }
+.gap--nude .gap__icon--no { stroke: #d9b8a3; }
+
 /* paragraphs side by side, two to a row (e.g. design principles) */
 .text-pair {
   display: grid;
@@ -999,6 +1023,19 @@ img, video {
   height: 100%;
   width: 100%;
 }
+
+/* column: the picture keeps its own shape at a fixed width (the space right of the text) instead of
+   matching the text's height, so pictures in neighbouring sections line up at the same size.
+   The section grows if the picture is taller than the text. */
+.beside--column {
+  display: grid;
+  grid-template-columns: var(--beside-text, 75%) minmax(0, 1fr);
+  column-gap: var(--gap-x);
+  align-items: start;
+}
+.beside--column .beside__text { grid-column: 1; grid-row: 1; width: auto; }
+.beside--column .beside__media { grid-column: 2; grid-row: 1; position: static; aspect-ratio: auto; }
+.beside--column .beside__media > * { height: auto; }
 
 @media (max-width: 560px) {
   .beside { grid-template-columns: minmax(0, 1fr); }
@@ -1058,6 +1095,7 @@ img, video {
 
 .block__media.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .block__media.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.media--pixel img { image-rendering: pixelated; } /* pixel art stays blocky, not blurred */
 
 
 /* ---------- About ---------------------------------------------------------- */
@@ -1750,4 +1788,9 @@ a.pop:hover { color: #c73b70; }
 }
 @media (max-width: 560px) {
   .thought__avatar { width: 36px; height: 36px; }
+}
+
+/* a note under the last of the images at the top of a project page sits at its right edge */
+.project__hero.block__media--row .media:last-child .media__caption {
+  text-align: right;
 }

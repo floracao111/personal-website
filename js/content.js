@@ -49,6 +49,8 @@ window.SITE = {
 /* --------------------------------------------------------------------------
    PROJECTS — order here = order on the homepage grid.
 
+   archived  true → hidden everywhere (homepage, its own page, private versions); the content stays here
+
    blurb     the one-line description shown next to the title on the homepage
    cover     the moving image on the homepage tile (cropped to SITE.coverRatio)
    logo      optional image shown instead of the text title at the top of the project page
@@ -74,6 +76,21 @@ window.SITE = {
                         'row' — side by side at equal height, nothing cropped
                         (give every item its true `ratio`, e.g. '1151 / 2400')
    -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   PRIVATE VERSIONS — e.g. floracao.work/admission/
+   Same site, but every link stays inside that version, and it is hidden from search engines.
+   Nothing on the public site links to it: only people given the address can find it.
+     projects  slugs to show, in this order (leave out to show every project)
+     intro     paragraphs shown under the name in the side panel (HTML allowed; [] = none)
+   After adding or changing one, run:  zsh scripts/project-pages.sh
+   -------------------------------------------------------------------------- */
+
+window.EDITIONS = {
+  admission: {
+    intro: [],
+  },
+};
 
 window.PROJECTS = [
   {
@@ -360,18 +377,58 @@ window.PROJECTS = [
       Timeline: 'Aug – Oct 2026',
       Role: 'Designer & Developer',
       Position: 'Research Assistant to Prof. Li Liu at HKUST GZ',
+      GitHub: { text: 'github.com/floracao111/cuedkit', href: 'https://github.com/floracao111/cuedkit' },
     },
     logo: 'assets/projects/cuedkit/web/cuedkit-logo.svg',
     logosOnCover: true, // also show the logo, small, on the homepage cover
-    coverLogosPanel: true, // the Blender cover is dark, so the logo sits on the same frosted backing as the status labels
     logos: [{ src: 'assets/projects/cueddata/web/hkustgz.png', alt: 'HKUST (Guangzhou)', height: 50, coverHeight: 20 }], // beside the title, same size as on CuedData's
-    cover: { src: 'assets/projects/cuedkit/web/cover-blender.mp4', poster: 'assets/projects/cuedkit/web/cover-blender-poster.jpg' },
+    cover: { src: 'assets/projects/cuedkit/web/render2-cover.jpg', alt: 'CuedKit hand and arm beside its open kit box' }, // earlier: render1.jpg, and before that the Blender video cover-blender.mp4
+    // earlier: render1-large.jpg alone; before that concept-2.jpg and finished-hand.jpg
     heroRow: true, // side by side at the same height
     hero: [
-      { src: 'assets/projects/cuedkit/web/concept-2.jpg', ratio: '1580 / 1162', alt: 'Concept: a child learning Cued Speech with CuedKit and a laptop' },
-      { src: 'assets/projects/cuedkit/web/finished-hand.jpg', ratio: '4 / 3', alt: 'The finished CuedKit hand and arm' },
+      { src: 'assets/projects/cuedkit/web/render2.jpg', ratio: '2209 / 1472', alt: 'CuedKit hand and arm beside its open kit box' },
+      { src: 'assets/projects/cuedkit/web/render3.jpg', ratio: '2222 / 1481', alt: 'CuedKit hand in front of the face sheet, connected to a laptop', caption: '3D product renders' },
     ],
     sections: [
+      {
+        title: 'How it works',
+        label: 'Step 1',
+        heading: 'Order the kit',
+        text: 'Order a kit for about 50 USD (~330 CNY) from the website. It is available at cost, with no profit. This is nearly 60% cheaper than my previous version with a prefabricated hand.',
+      },
+      {
+        label: 'Step 2',
+        heading: 'Receive the kit',
+        text: 'The kit arrives with the printed hand and arm, the electronics, and a face sheet printed on A4 that marks where the arm points for each hand position.',
+        mediaWidth: '54em', // as wide as the paragraph
+        media: [
+          { src: 'assets/projects/cuedkit/web/parts-list.jpg?v=2', ratio: '2000 / 548', alt: 'Parts list: hand, arm, electronics and the face sheet' },
+        ],
+      },
+      {
+        label: 'Step 3',
+        heading: 'Follow guided assembly',
+        text: 'The user follows the step-by-step video tutorials to assemble the hand and the arm.',
+        columns: 'row', // the recording and the assembly render side by side, same height
+        media: [
+          { src: 'assets/projects/cuedkit/web/hand-assembly-page.mp4', poster: 'assets/projects/cuedkit/web/hand-assembly-page-poster.jpg', ratio: '1710 / 1696', caption: 'Hand assembly page' },
+          { src: 'assets/projects/cuedkit/web/cuedkit-assembly.mp4', poster: 'assets/projects/cuedkit/web/cuedkit-assembly-poster.jpg', ratio: '1008 / 1512', alt: 'Render of the CuedKit arm being put together' },
+        ],
+      },
+      {
+        label: 'Step 4',
+        heading: 'Learn through the course',
+        text: [
+          'Finally, the user connects the hand to the web course, which teaches Cued Speech in thirteen short lessons, from the 8 handshapes and 5 positions to full sentences.',
+          'On the pinyin chart, tap any sound and watch the hand cue it. Later, learners build the cue themselves by picking the handshape and position.',
+          '<a class="pop" href="https://floracao111.github.io/cuedkit/download.html" target="_blank" rel="noopener">Preview the course website here!</a>',
+        ],
+        columns: 'row',
+        media: [
+          { src: 'assets/projects/cuedkit/web/course-alphabet.jpg', ratio: '1000 / 1076', caption: 'Pinyin chart' },
+          { src: 'assets/projects/cuedkit/web/course-lesson.jpg', ratio: '1400 / 876', caption: 'Lesson: tap and watch the hand' },
+        ],
+      },
       {
         title: 'Origin',
         text: [
@@ -418,12 +475,12 @@ window.PROJECTS = [
             ['CuedKit', true, true, true, true],
           ],
           highlight: 'CuedKit',
-          tone: 'pink',
+          tone: 'nude', // the colour of the printed hand (was 'pink')
         },
       },
       {
         heading: 'Design question',
-        text: '<span class="pink big">How do I make an affordable & educational robot hand easily available for people?</span>',
+        text: '<span class="big">How do I make an affordable & educational robot hand easily available for people?</span>',
       },
       {
         heading: 'Design principles',
@@ -459,47 +516,9 @@ window.PROJECTS = [
         ],
       },
       {
-        title: 'How it works',
-        label: 'Step 1',
-        heading: 'Order the kit',
-        text: 'Order a kit for about 50 USD (~330 CNY) from the website. It is available at cost, with no profit. This is nearly 60% cheaper than my previous version with a prefabricated hand.',
-        beside: { src: 'assets/projects/cuedkit/web/concept-1.jpg', ratio: '1536 / 1024', alt: 'Concept: a child opening the kit' }, // same height as the passage
-      },
-      {
-        label: 'Step 2',
-        heading: 'Receive the kit',
-        text: 'The kit arrives with the printed hand and arm, the electronics, and a face sheet printed on A4 that marks where the arm points for each hand position.',
-        media: [
-          { src: 'assets/projects/cuedkit/web/parts-list.jpg?v=2', ratio: '2000 / 548', alt: 'Parts list: hand, arm, electronics and the face sheet' },
-        ],
-      },
-      {
-        label: 'Step 3',
-        split: true, // text on the left, recording on the right
-        heading: 'Follow guided assembly',
-        text: 'The user follows the step-by-step video tutorials to assemble the hand and the arm.',
-        media: [
-          { src: 'assets/projects/cuedkit/web/hand-assembly-page.mp4', poster: 'assets/projects/cuedkit/web/hand-assembly-page-poster.jpg', ratio: '1710 / 1696', caption: 'Hand assembly page' },
-        ],
-      },
-      {
-        label: 'Step 4',
-        heading: 'Learn through the course',
-        text: [
-          'Finally, the user connects the hand to the web course, which teaches Cued Speech in thirteen short lessons, from the 8 handshapes and 5 positions to full sentences.',
-          'On the pinyin chart, tap any sound and watch the hand cue it. Later, learners build the cue themselves by picking the handshape and position.',
-          '<a class="pop" href="https://floracao111.github.io/cuedkit/download.html" target="_blank" rel="noopener">Preview the course website here!</a>',
-        ],
-        columns: 'row',
-        media: [
-          { src: 'assets/projects/cuedkit/web/course-alphabet.jpg', ratio: '1000 / 1076', caption: 'Pinyin chart' },
-          { src: 'assets/projects/cuedkit/web/course-lesson.jpg', ratio: '1400 / 876', caption: 'Lesson: tap and watch the hand' },
-        ],
-      },
-      {
         title: 'What’s next',
         text: [
-          'CuedKit’s code and course are open source on <a class="pop" href="https://github.com/floracao111/cuedkit" target="_blank" rel="noopener">GitHub!</a>',
+          'CuedKit’s code and course are open source on <a href="https://github.com/floracao111/cuedkit" target="_blank" rel="noopener">GitHub</a>.',
           'I am developing original finger mechanics so the whole hand can be fully open source, free for anyone to download and print.',
           'The current finger mechanism is adapted from <a href="https://makerworld.com/en/models/1772809-overengineered-mechanical-hand-v2-4-fingers" target="_blank" rel="noopener">Overengineered Mechanical Hand V2</a>, a licensed design by <a href="https://makerworld.com/@user_940602127" target="_blank" rel="noopener">TLPOD on MakerWorld</a>.',
         ],
@@ -522,6 +541,7 @@ window.PROJECTS = [
       Role: 'Research Assistant, design space elicitation (RQ1)',
       Status: 'Manuscript under review',
     },
+    logosOnCover: true, // also show the logo, small, on the homepage cover
     logos: [{ src: 'assets/projects/vlm-inferential-privacy/web/tsinghua-university-logo-freelogovectors.net_.png', alt: 'Tsinghua University', height: 46 }],
     // the research's own lavender, from the Figma portfolio
     column: true,
@@ -866,6 +886,124 @@ window.PROJECTS = [
     ],
   },
   {
+    slug: 'stretch-a-sketch',
+    title: 'Stretch a Sketch',
+    blurb: 'Draw a line art, see it turn into pixel art',
+    summary: 'Draw a line art. See it turn into pixel art!',
+    tags: ['Hardware Hacking', 'Interactive Game', 'Generative AI'],
+    meta: {
+      Timeline: 'Oct – Dec 2026',
+      Medium: 'TrimUI Brick Pro, Claude Sonnet 5.5, Oracle Cloud',
+      Professor: 'David Carroll',
+      GitHub: { text: 'github.com/floracao111/stretch-a-sketch', href: 'https://github.com/floracao111/stretch-a-sketch' },
+    },
+    cover: { src: 'assets/projects/stretch-a-sketch/web/cover.mp4?v=4', poster: 'assets/projects/stretch-a-sketch/web/cover-poster.jpg?v=4' },
+    hero: { src: 'assets/projects/stretch-a-sketch/web/cover-vid.mp4?v=2', poster: 'assets/projects/stretch-a-sketch/web/cover-vid-poster.jpg?v=2', ratio: '16 / 9' },
+    sections: [
+      {
+        heading: 'How to play',
+        text: 'Draw one line with the two sticks, like an Etch A Sketch. About a minute later, Claude sends it back as 90s pixel art.',
+        columns: 'row',
+        media: [
+          { src: 'assets/projects/stretch-a-sketch/web/start.mp4', poster: 'assets/projects/stretch-a-sketch/web/start-poster.jpg', ratio: '958 / 1278', alt: 'Start', caption: 'Start' },
+          { src: 'assets/projects/stretch-a-sketch/web/draw.mp4', poster: 'assets/projects/stretch-a-sketch/web/draw-poster.jpg', ratio: '948 / 1264', alt: 'Draw', caption: 'Draw' },
+          { src: 'assets/projects/stretch-a-sketch/web/finish.mp4', poster: 'assets/projects/stretch-a-sketch/web/finish-poster.jpg', ratio: '944 / 1258', alt: 'Art arrives', caption: 'Art arrives' },
+        ],
+      },
+      {
+        heading: 'How Claude makes the art',
+        text: [
+          'Every drawing is two separate calls to Claude.',
+          '<b>1. Recognize:</b> Claude looks at the sketch and decides what it is.',
+          '<b>2. Draw:</b> Claude traces my line where I drew it and colors it in as 64 × 48 pixel art. It also gives it a name.',
+        ],
+      },
+      {
+        media: [{ src: 'assets/projects/stretch-a-sketch/web/big-picture.svg?v=2', ratio: '1000 / 380', alt: 'How a drawing travels: the Brick Pro sends your pen points to my cloud server, which asks Claude what it is, then asks Claude to draw it, checks the pixel art and sends it back as text' }],
+      },
+      {
+        heading: 'The cloud server',
+        text: [
+          '<b>Why a server?</b> The Brick Pro has 1 GB RAM. It only handles the sketching and displaying. A small server on Oracle Cloud does the thinking.',
+          '<b>Claude Code inside:</b> Claude Code runs on the server, only allowed to read a file, at low effort.',
+          '<b>Built for weak Wi-Fi:</b> Tiny zipped uploads, automatic retries.',
+        ],
+      },
+      {
+        heading: 'Hacking the handheld',
+        text: [
+          '<b>Getting in:</b> USB - data mode, the handheld opens a root shell.',
+          '<b>What I found inside:</b> A tiny Linux with a 4-core ARM chip. The screen and the sticks are plain files I can write to and read from.',
+          '<b>How I build for it:</b> Every app is compiled on the server as one self-contained program.',
+          '<b>How it shows up:</b> An app is just a folder on the SD card with a launcher and an icon.',
+          '<b>Mapping the buttons:</b> I built a Button Test app to run on the device. It asks you to press every control one by one, and saves everything to the SD card.',
+        ],
+        columns: 2,
+        mediaWidth: '54em', // as wide as the paragraphs above, not the full page
+        media: [
+          { src: 'assets/projects/stretch-a-sketch/web/img_7394.jpg', ratio: '1 / 1', alt: 'Hacking the handheld' },
+          { src: 'assets/projects/stretch-a-sketch/web/img_7395.jpg', ratio: '1 / 1', alt: 'Hacking the handheld' },
+        ],
+      },
+      {
+        heading: 'Sound',
+        text: [
+          '<b>Pencil on paper:</b> a scratching sound that gets louder the faster the pen moves.',
+          '<b>Tick, click, whoosh, thud:</b> menus, pen down, send, delete.',
+          '<b>The reveal:</b> a swelling rise, a boom and a chord as the art arrives.',
+          '<b>Elevator music:</b> a cute eight-bar loop on the start screen and while the artist works.',
+        ],
+      },
+      {
+        heading: 'Early versions',
+        text: 'Test sketches made by a script, colored in by Claude in different color schemes.',
+        columns: 'row',
+        mediaWidth: '54em', // as wide as the paragraphs
+        media: [
+          { src: 'assets/projects/stretch-a-sketch/web/early/fish-sketch.png', ratio: '4 / 3', alt: 'Test sketch: fish' },
+          { src: 'assets/projects/stretch-a-sketch/web/early/flower-sketch.png', ratio: '4 / 3', alt: 'Test sketch: flower' },
+          { src: 'assets/projects/stretch-a-sketch/web/early/house-sketch.png', ratio: '4 / 3', alt: 'Test sketch: house' },
+          { src: 'assets/projects/stretch-a-sketch/web/early/star-sketch.png', ratio: '4 / 3', alt: 'Test sketch: star' },
+        ],
+      },
+      {
+        columns: 'row',
+        mediaWidth: '54em', // as wide as the paragraphs
+        media: [
+          { src: 'assets/projects/stretch-a-sketch/web/early/fish-mono-art.png', ratio: '4 / 3', alt: 'Fish in the mono scheme', pixel: true },
+          { src: 'assets/projects/stretch-a-sketch/web/early/flower-pastel-art.png', ratio: '4 / 3', alt: 'Flower in the pastel scheme', pixel: true },
+          { src: 'assets/projects/stretch-a-sketch/web/early/house-synthwave-art.png', ratio: '4 / 3', alt: 'House in the synthwave scheme', pixel: true },
+          { src: 'assets/projects/stretch-a-sketch/web/early/star-gameboy-art.png', ratio: '4 / 3', alt: 'Star in the Game Boy scheme', pixel: true },
+        ],
+      },
+      {
+        text: 'The laptop simulator, before the handheld worked.',
+        columns: 'row',
+        mediaWidth: '54em', // as wide as the paragraphs
+        media: [
+          { src: 'assets/projects/stretch-a-sketch/web/early/web-tree-toxic.png', ratio: '1400 / 720', alt: 'The laptop simulator: a sketched tree and its pixel art' },
+          { src: 'assets/projects/stretch-a-sketch/web/early/web-tree-gothic.png', ratio: '1400 / 706', alt: 'The same tree sketch in another color scheme' },
+        ],
+      },
+      {
+        text: 'The first loop on the handheld.',
+        columns: 2,
+        mediaWidth: '54em', // as wide as the paragraphs
+        media: [
+          { src: 'assets/projects/stretch-a-sketch/web/early/apple-drawing.png', ratio: '1 / 1', alt: 'The Brick Pro showing a hand-drawn apple' },
+          { src: 'assets/projects/stretch-a-sketch/web/early/apple-pixel-art.png', ratio: '1 / 1', alt: 'The same apple as pink pixel art on the Brick Pro' },
+        ],
+      },
+      {
+        heading: 'Gallery',
+        columns: 3,
+        media: [
+          { src: 'assets/projects/stretch-a-sketch/web/early/4-gallery.jpg', ratio: '750 / 1000', alt: 'The gallery on the Brick Pro: twelve pixel-art pictures with their titles' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'heated-machines',
     title: 'Heated Machines',
     blurb: 'Steel, heat and the human body',
@@ -907,52 +1045,6 @@ window.PROJECTS = [
           { src: 'assets/projects/heated-machines/web/img_0609.mp4', poster: 'assets/projects/heated-machines/web/img_0609-poster.jpg', ratio: '9 / 16' },
           { src: 'assets/projects/heated-machines/web/img_0612.mp4', poster: 'assets/projects/heated-machines/web/img_0612-poster.jpg', ratio: '9 / 16' },
           { src: 'assets/projects/heated-machines/web/img_0691.mp4', poster: 'assets/projects/heated-machines/web/img_0691-poster.jpg', ratio: '9 / 16' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'housekeeping',
-    title: 'Housekeeping',
-    blurb: 'Melting, cleaning up',
-    tags: ['Installation'],
-    summary:
-      'The rational self keeps things moving.</br> It sticks to the tasks and gets through the day, while a softer, messier part quietly melts underneath.',
-    meta: {
-      Year: '2025',
-      Medium: 'Aluminum extrusions, servo motors, rubber gloves, sponges, ice, keyboard part, Arduino',
-    },
-    cover: { src: 'assets/projects/housekeeping/web/cover.mp4?v=2', poster: 'assets/projects/housekeeping/web/cover-poster.jpg?v=2' },
-    hero: false,
-    sections: [
-      {
-        columns: 2,
-        media: [
-          { src: 'assets/projects/housekeeping/web/keyboard1.mp4', poster: 'assets/projects/housekeeping/web/keyboard1-poster.jpg', ratio: '16 / 9' },
-          { src: 'assets/projects/housekeeping/web/vid1.mp4', poster: 'assets/projects/housekeeping/web/vid1-poster.jpg', ratio: '16 / 9' },
-        ],
-      },
-      {
-        label: 'Process',
-        columns: 2,
-        media: [
-          { src: 'assets/projects/housekeeping/web/casting1.jpg', ratio: '4 / 3' },
-          { src: 'assets/projects/housekeeping/web/casting2.jpg', ratio: '4 / 3' },
-        ],
-      },
-      {
-        columns: 2,
-        media: [
-          { src: 'assets/projects/housekeeping/web/img_9832.jpg', ratio: '4 / 3' },
-          { src: 'assets/projects/housekeeping/web/keyboard.jpg', ratio: '4 / 3' },
-        ],
-      },
-      {
-        columns: 'row',
-        media: [
-          { src: 'assets/projects/housekeeping/web/img_9789.jpg', ratio: '3 / 4' },
-          { src: 'assets/projects/housekeeping/web/img_9779.mp4', poster: 'assets/projects/housekeeping/web/img_9779-poster.jpg', ratio: '9 / 16' },
-          { src: 'assets/projects/housekeeping/web/img_9839.jpg', ratio: '3 / 4' },
         ],
       },
     ],
@@ -1054,7 +1146,54 @@ window.PROJECTS = [
     ],
   },
   {
+    slug: 'housekeeping',
+    title: 'Housekeeping',
+    blurb: 'Melting, cleaning up',
+    tags: ['Installation'],
+    summary:
+      'The rational self keeps things moving.</br> It sticks to the tasks and gets through the day, while a softer, messier part quietly melts underneath.',
+    meta: {
+      Year: '2025',
+      Medium: 'Aluminum extrusions, servo motors, rubber gloves, sponges, ice, keyboard part, Arduino',
+    },
+    cover: { src: 'assets/projects/housekeeping/web/cover.mp4?v=2', poster: 'assets/projects/housekeeping/web/cover-poster.jpg?v=2' },
+    hero: false,
+    sections: [
+      {
+        columns: 2,
+        media: [
+          { src: 'assets/projects/housekeeping/web/keyboard1.mp4', poster: 'assets/projects/housekeeping/web/keyboard1-poster.jpg', ratio: '16 / 9' },
+          { src: 'assets/projects/housekeeping/web/vid1.mp4', poster: 'assets/projects/housekeeping/web/vid1-poster.jpg', ratio: '16 / 9' },
+        ],
+      },
+      {
+        label: 'Process',
+        columns: 2,
+        media: [
+          { src: 'assets/projects/housekeeping/web/casting1.jpg', ratio: '4 / 3' },
+          { src: 'assets/projects/housekeeping/web/casting2.jpg', ratio: '4 / 3' },
+        ],
+      },
+      {
+        columns: 2,
+        media: [
+          { src: 'assets/projects/housekeeping/web/img_9832.jpg', ratio: '4 / 3' },
+          { src: 'assets/projects/housekeeping/web/keyboard.jpg', ratio: '4 / 3' },
+        ],
+      },
+      {
+        columns: 'row',
+        media: [
+          { src: 'assets/projects/housekeeping/web/img_9789.jpg', ratio: '3 / 4' },
+          { src: 'assets/projects/housekeeping/web/img_9779.mp4', poster: 'assets/projects/housekeeping/web/img_9779-poster.jpg', ratio: '9 / 16' },
+          { src: 'assets/projects/housekeeping/web/img_9839.jpg', ratio: '3 / 4' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'tied',
+    archived: true, // hidden from the site; delete this line to bring it back
     title: 'Tied',
     blurb: 'My Amazon shopping data',
     tags: ['Data', 'Installation'],
@@ -1083,4 +1222,4 @@ window.PROJECTS = [
       },
     ],
   },
-];
+].filter((p) => !p.archived);

@@ -9,26 +9,52 @@
   const page = document.body.dataset.page;
   const main = document.getElementById('main');
 
-  document.getElementById('identity').innerHTML = C.Identity(page);
+  // A private version (e.g. /admission/) sets <body data-edition="admission"> and <base href="/">.
+  const editionName = document.body.dataset.edition;
+  const edition = editionName && window.EDITIONS && window.EDITIONS[editionName];
+  const root = edition ? `${editionName}/` : ''; // where this version's pages live
+  const shown = edition && edition.projects
+    ? edition.projects.map((s) => PROJECTS.find((p) => p.slug === s)).filter(Boolean)
+    : PROJECTS;
+
+  document.getElementById('identity').innerHTML = C.Identity(page, edition);
 
   if (page === 'home') {
-    if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', './'); // floracao.work, not /index.html
-    main.innerHTML = C.Grid(PROJECTS) + C.Footer();
+    if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', root || './'); // floracao.work, not /index.html
+    main.innerHTML = C.Grid(shown) + C.Footer();
   }
 
   if (page === 'project') {
     // floracao.work/cuedkit → 'cuedkit'; old links like project.html?p=cuedkit still work
     const fromQuery = new URLSearchParams(location.search).get('p');
     const slug = fromQuery || location.pathname.split('/').pop().replace(/\.html$/, '');
-    const i = PROJECTS.findIndex((p) => p.slug === slug);
+    const i = shown.includes(PROJECTS.find((p) => p.slug === slug)) ? PROJECTS.findIndex((p) => p.slug === slug) : -1;
     if (i === -1) {
       main.innerHTML = `<article class="project"><a class="back" href="./">← Index</a>
         <h1 class="project__title">Not found</h1></article>`;
     } else {
       document.title = `${PROJECTS[i].title} — ${SITE.name}`;
       main.innerHTML = C.ProjectPage(PROJECTS[i], i, PROJECTS);
-      if (fromQuery) history.replaceState(null, '', slug); // show the short address
+      if (fromQuery) history.replaceState(null, '', root + slug); // show the short address
     }
+  }
+
+  /* ---------- Private versions: every link stays inside -----------------
+     Links to home, About or a project point at this version's own pages. A project this
+     version leaves out becomes plain text, so nobody lands on the public site by accident. */
+
+  if (edition) {
+    const slugs = new Set(PROJECTS.map((p) => p.slug));
+    const kept = new Set(shown.map((p) => p.slug));
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const href = a.getAttribute('href');
+      if (/^([a-z]+:|\/\/|#)/i.test(href) || href.startsWith(root)) return; // other sites, email, same page
+      const name = href.replace(/^\.\//, '').replace(/[?#].*$/, '');
+      if (name === '' || name === 'index.html') a.setAttribute('href', root);
+      else if (name === 'about') a.setAttribute('href', root + 'about');
+      else if (kept.has(name)) a.setAttribute('href', root + name);
+      else if (slugs.has(name)) a.replaceWith(...a.childNodes);
+    });
   }
 
   if (page === 'about') {

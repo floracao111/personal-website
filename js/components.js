@@ -109,7 +109,7 @@
     }
 
     const fit = item.fit || opts.fit;
-    const cls = ['media', opts.className, fit === 'contain' ? 'media--contain' : ''].filter(Boolean).join(' ');
+    const cls = ['media', opts.className, fit === 'contain' ? 'media--contain' : '', item.pixel ? 'media--pixel' : ''].filter(Boolean).join(' '); // pixel: true keeps pixel art crisp when scaled
     const style = [opts.style, item.width ? `max-width:${esc(item.width)}` : ''].filter(Boolean).join(';'); // width: e.g. '720px' to keep a tall item modest
     return `
       <figure class="${cls}"${style ? ` style="${style}"` : ''}>
@@ -120,13 +120,16 @@
 
   /* ---------- Identity panel -------------------------------------------- */
 
-  function Identity(active) {
+  // edition: a private version's settings (window.EDITIONS), e.g. its intro under the name
+  function Identity(active, edition) {
     const s = window.SITE;
+    const intro = [].concat((edition && edition.intro) || []);
     return `
       <a class="identity__name${s.nameImage ? ' identity__name--image' : ''}" href="./">${
         s.nameImage ? `<img src="${esc(s.nameImage)}" alt="${esc(s.name)}">` : esc(s.name)
       }</a>
       <div class="identity__info">
+        ${intro.length ? `<div class="identity__intro">${intro.map((t) => `<p>${t}</p>`).join('')}</div>` : ''}
         ${(s.focus || []).length ? `<ul class="identity__focus">${s.focus.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
         <nav class="identity__nav" aria-label="Primary">
           ${s.nav
@@ -340,6 +343,10 @@
                        (s.stat && !s.statAfter ? Stat(s.stat) : ''); // statAfter: the figure closes the section instead
                      const ps = paras.map((t) => `<p>${t}</p>`).join('') + (s.stat && s.statAfter ? Stat(s.stat) : '');
                      const short = s.beside && s.beside.short; // a small picture beside the paragraphs only, exactly as tall as them
+                     const thens = [].concat(s.then || []) // more headed parts in the same text column, e.g. to share one picture
+                       .map((t) => `<h3 class="then">${t.heading}</h3>${[].concat(t.text || []).map((x) => `<p>${x}</p>`).join('')}`)
+                       .join('');
+                     const thensBeside = short && s.beside.column; // a column picture sits beside those parts too
                      const flow = // the paragraphs and what follows them in the text column
                        (s.chat && !s.chatAfter ? Chat(s.chat) : '') + // feedback first, then what it led to
                        (s.thought && !s.chatAfter ? Thought(s.thought) : '') + // and my reply, from the right
@@ -347,7 +354,7 @@
                        (s.textPair // paragraphs side by side, two to a row
                          ? `<div class="text-pair">${ps}</div>`
                          : short
-                           ? `<div class="beside beside--short"${s.beside.textWidth ? ` style="--beside-text:${esc(s.beside.textWidth)}"` : ''}><div class="beside__media">${Media(s.beside)}</div><div class="beside__text">${tall ? head : ''}${ps}</div></div>` /* media first, so on a phone it can float with the text wrapping round it */
+                           ? `<div class="beside beside--short${s.beside.column ? ' beside--column' : ''}"${s.beside.textWidth ? ` style="--beside-text:${esc(s.beside.textWidth)}"` : ''}><div class="beside__media">${Media(s.beside)}</div><div class="beside__text">${tall ? head : ''}${ps}${thensBeside ? thens : ''}</div></div>` /* media first, so on a phone it can float with the text wrapping round it */
                            : ps) +
                        (s.quote ? `<p class="quote">${s.quote}</p>` : '') +
                        (s.list ? List(s.list) : '') +
@@ -361,9 +368,7 @@
                        (s.thought && s.chatAfter ? Thought(s.thought) : '') +
                        (s.cards ? Cards(s.cards, s.cardCols, s.cardLook) : '') + // cardLook: 'stat' for big numbers
                        (s.cardRows ? CardRows(s.cardRows) : '') +
-                       [].concat(s.then || []) // more headed parts in the same text column, e.g. to share one picture
-                         .map((t) => `<h3 class="then">${t.heading}</h3>${[].concat(t.text || []).map((x) => `<p>${x}</p>`).join('')}`)
-                         .join('');
+                       (thensBeside ? '' : thens);
                      return s.beside && !short // a picture or video to the right of all that, one-third of a row wide
                        ? `${tall ? '' : head}<div class="beside${tall ? ' beside--tall' : ''}"><div class="beside__text">${tall ? head : ''}${flow}</div><div class="beside__media">${Media(s.beside)}</div></div>`
                        : (short && tall ? '' : head) + flow;
@@ -423,7 +428,7 @@
             meta.length
               ? `<dl class="project__meta">${meta
                   .map(([k, v]) => `<div><dt${v && v.labelColor ? ` style="color:${esc(v.labelColor)}"` : ''}>${esc(k)}</dt><dd>${
-                    v && v.href ? `<a href="${esc(v.href)}">${esc(v.text)}</a>` : esc(v && v.text !== undefined ? v.text : v)
+                    v && v.href ? `<a href="${esc(v.href)}"${/^https?:/.test(v.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(v.text)}</a>` : esc(v && v.text !== undefined ? v.text : v)
                   }</dd></div>`)
                   .join('')}</dl>`
               : ''
