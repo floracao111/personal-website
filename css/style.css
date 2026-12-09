@@ -771,8 +771,8 @@ img, video {
 .project__foot {
   margin-top: clamp(80px, 9vw, 140px);
   text-align: center;
-  font: 300 13px/1.4 var(--sans);
-  color: var(--muted);
+  font: 400 13px/1.4 var(--tech); /* in Jura with the name; a step darker than usual grey, as Jura is thin */
+  color: #636366;
 }
 
 /* tag chip: short text on a soft, semi-transparent grey pill (like a story location sticker) */
