@@ -14,8 +14,10 @@
   --accent: #0071e3;
   --accent-soft: #e8f1fc;
 
-  /* One typeface everywhere: Helvetica. Small text = smaller / light / italic; titles = bold. No all-caps. */
+  /* Helvetica for text. Small text = smaller / light / italic; titles = bold. No all-caps. */
   --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* Jura beside it, for the bits near the name (the About link, small labels): thin and a little techy, like the name */
+  --tech: 'Jura', var(--sans);
 
   --panel: clamp(240px, 22vw, 340px);
   --pad: clamp(20px, 3.2vw, 56px);
@@ -254,8 +256,8 @@ img, video {
 }
 
 .label {
-  font: italic 400 13px/1.4 var(--sans);
-  color: var(--muted);
+  font: 400 14px/1.4 var(--tech);
+  color: #636366; /* Jura's strokes are thin: a step darker than the usual grey so labels still read */
 }
 
 /* ---------- Layout -------------------------------------------------------- */
@@ -380,7 +382,8 @@ img, video {
 }
 
 .identity__nav a {
-  font-size: 15px;
+  font: 400 16px/1.5 var(--tech);
+  color: #48484a; /* dark grey, a step softer than the text: closer to the thin grey lines of the name */
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
 }
@@ -512,8 +515,8 @@ img, video {
   padding: 14px 16px;
   background: rgba(0, 0, 0, 0.42);
   color: #fff;
-  font-size: 14px;
-  line-height: 1.4;
+  font: 400 14px/1.4 var(--tech); /* the hover text is in Jura, like the name */
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.35); /* a soft dark haze, so the thin letters hold over pale covers */
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -556,7 +559,7 @@ img, video {
   background: rgba(255, 255, 255, 0.55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  font: italic 400 10.5px/1.2 var(--sans);
+  font: 500 10.5px/1.2 var(--tech); /* Jura has no italic */
   color: var(--fg);
   pointer-events: none;
 }
@@ -571,12 +574,12 @@ img, video {
 }
 
 .tile__title {
-  font-weight: 700;
+  font-weight: 600; /* Jura's bold is heavy: semibold reads as the title without shouting */
 }
 
 .tile__blurb {
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400; /* Jura's light is too thin over a picture */
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* Touch screens can't hover: show just the title under the cover, no description. */
@@ -591,6 +594,7 @@ img, video {
     background: none;
     color: var(--fg);
     opacity: 1;
+    text-shadow: none;
   }
 
   .tile__blurb {
@@ -674,7 +678,7 @@ img, video {
   }
 
   .tile__caption {
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 45%); /* the picture stays bright */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.55) 30%, rgba(0, 0, 0, 0) 68%); /* deep enough under the text that titles read on pale covers; the top stays bright */
   }
 
   [data-page='home'] .project__foot {
@@ -1283,15 +1287,20 @@ img, video {
   margin-top: 0;
 }
 
+/* About is set in Jura throughout, like the name */
+.about {
+  font-family: var(--tech);
+}
+
 /* About: two sizes only — small grey labels and 17px text (links included) */
 .about > .block:first-child {
   margin-top: 0;
 }
 
-/* thin italic aside after the school, same size as the text */
+/* light aside after the school, same size as the text */
 .about__note {
   font-weight: 300;
-  font-style: italic;
+  color: #636366; /* Jura has no italic: the aside is set apart by a lighter grey instead */
 }
 
 /* an acknowledgement under a section: a little extra space and a small label leading into the text */
