@@ -57,7 +57,7 @@ const PRESETS = {
     color1: '#e5e2e0', color2: '#ffffff', color3: '#ffffff',
     uSpeed: 0.32, uStrength: 2.4, uDensity: 0.9, uFrequency: 2.4, uAmplitude: 0.7,
     cDistance: 2.4, cameraZoom: 0.1, positionX: 0.2, positionY: 1, positionZ: 1.3, rotationY: 0, rotationZ: 56,
-    reflection: 0.02, strength: 1, follow: 2.5,
+    reflection: 0.02, strength: 0.5, follow: 2.5,
   },
   sandGlow: { // the glow's shape, grain and square grid in Flora's sand colours, blobs a little smaller
     type: 'waterPlane', color1: '#f5f5f5', color2: '#f6f2ef', color3: '#d0c4b9',

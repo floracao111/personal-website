@@ -756,8 +756,18 @@ window.PROJECTS = [
     hero: { src: 'assets/projects/literal-language-machine/web/vid2.mp4', poster: 'assets/projects/literal-language-machine/web/vid2-poster.jpg' },
     sections: [
       {
-        label: 'Interface',
-        text: 'An OpenAI API powered interface allows audience to chat with the little worker, and control the temperature setting.',
+        label: 'Concept & inspiration',
+        text: 'LLMs create text by predicting the next most probable token. I imagined ChatGPT as a little factory worker who spends all day picking up tokens to build sentences.',
+        columns: 'row',
+        mediaWidth: '640px', // the call-centre photo is small, so keep the row modest
+        media: [
+          { src: 'assets/projects/literal-language-machine/web/inspiration-factory.jpg', ratio: '1286 / 856', alt: 'Factory workers sorting small red parts on a conveyor' },
+          { src: 'assets/projects/literal-language-machine/web/inspiration-call-centre.jpg', ratio: '295 / 290', alt: 'A huge hall packed with rows of computer workstations' },
+        ],
+      },
+      {
+        label: 'Chatting with it',
+        text: 'An OpenAI API powered interface lets the audience chat with the little worker and control the temperature setting.',
         columns: 2,
         media: [
           { src: 'assets/projects/literal-language-machine/web/chatting-with-bot-1.mp4', poster: 'assets/projects/literal-language-machine/web/chatting-with-bot-1-poster.jpg', ratio: '4 / 3' },
@@ -766,15 +776,27 @@ window.PROJECTS = [
         textBelow: 'Low temperature, the worker sounds sane, normal.',
       },
       {
-        columns: 2,
+        columns: 'row',
         textBelow: 'High temperature, the worker becomes disturbed, sentences break into random tokens.',
         media: [
           { src: 'assets/projects/literal-language-machine/web/chatting-with-bot-2.mp4', poster: 'assets/projects/literal-language-machine/web/chatting-with-bot-2-poster.jpg', ratio: '16 / 9' },
           { src: 'assets/projects/literal-language-machine/web/chatting-with-bot-result.mp4', poster: 'assets/projects/literal-language-machine/web/chatting-with-bot-result-poster.jpg', ratio: '16 / 9' },
+          { src: 'assets/projects/literal-language-machine/web/high-temperature-output.jpg', ratio: '1350 / 1270', alt: 'A high-temperature answer: words, code and scripts jumbled into random tokens' },
         ],
       },
       {
-        label: 'Process',
+        label: 'Working diagram',
+        text: 'The website sends a question to GPT, and while it generates an answer, the arm moves to collect “tokens”.',
+        flow: [
+          { heading: 'Front end', text: 'Sends a question and the chosen temperature.' },
+          { heading: 'Back end server', text: 'Asks GPT through the OpenAI API.' },
+          { heading: 'Arduino', text: 'The robot arm works to collect “tokens”.' },
+          { heading: 'Front end', text: 'GPT’s response comes back to the page.' },
+        ],
+      },
+      {
+        label: 'Fabrication',
+        text: 'The arm is mostly 3D printed. I modeled its limbs to curve like bones, so it seems to hunch over its work.',
         columns: 3,
         media: [
           { src: 'assets/projects/literal-language-machine/web/process1.mp4', poster: 'assets/projects/literal-language-machine/web/process1-poster.jpg', ratio: '9 / 16' },
@@ -820,21 +842,41 @@ window.PROJECTS = [
     hero: { embed: 'https://player.vimeo.com/video/1072852598?h=f3d234d2d4', alt: 'ASAPoop — project video' },
     sections: [
       {
-        columns: 2,
+        label: 'Concept & inspiration',
+        text: 'Inspired by the real-world challenge of finding a toilet while out in the city, we imagined a service where mobile toilets could be delivered on demand, similar to a taxi or food delivery app.',
+        columns: 'row',
+        mediaWidth: '760px',
         media: [
-          { src: 'assets/projects/asapoop/web/vid1.mp4', poster: 'assets/projects/asapoop/web/vid1-poster.jpg', ratio: '16 / 9' },
-          { src: 'assets/projects/asapoop/web/vid2.mp4', poster: 'assets/projects/asapoop/web/vid2-poster.jpg', ratio: '16 / 9' },
+          { src: 'assets/projects/asapoop/web/sign-1.jpg', ratio: '830 / 576', alt: 'Sign: No public restrooms, please don’t ask' },
+          { src: 'assets/projects/asapoop/web/sign-2.jpg', ratio: '1248 / 692', alt: 'Sign: Notice, restroom for customers only' },
+          { src: 'assets/projects/asapoop/web/sign-3.jpg', ratio: '948 / 492', alt: 'Sign: Restrooms for customer use only' },
         ],
       },
       {
-        columns: 2,
+        label: 'How to play',
+        text: [
+          'The player pedals the bike as the delivery driver. Speed comes from how fast you pedal. Ringing the bell clears pedestrians, but ringing too much causes a disturbance.',
+          'The goal is to deliver the toilet in time, without breaking traffic rules.',
+        ],
+        columns: 3,
         media: [
-          { src: 'assets/projects/asapoop/web/vid4.mp4', poster: 'assets/projects/asapoop/web/vid4-poster.jpg', ratio: '16 / 9' },
-          { src: 'assets/projects/asapoop/web/vid3.mp4', poster: 'assets/projects/asapoop/web/vid3-poster.jpg', ratio: '16 / 9' },
+          { src: 'assets/projects/asapoop/web/vid3.mp4', poster: 'assets/projects/asapoop/web/vid3-poster.jpg', ratio: '16 / 9', caption: 'Receive a request from a customer' },
+          { src: 'assets/projects/asapoop/web/vid2.mp4', poster: 'assets/projects/asapoop/web/vid2-poster.jpg', ratio: '16 / 9', caption: 'Pedal to drive' },
+          { src: 'assets/projects/asapoop/web/vid4.mp4', poster: 'assets/projects/asapoop/web/vid4-poster.jpg', ratio: '16 / 9', caption: 'Ring the bell at pedestrians' },
+        ],
+      },
+      {
+        label: 'Endings',
+        columns: 3,
+        media: [
+          { src: 'assets/projects/asapoop/web/vid1.mp4', poster: 'assets/projects/asapoop/web/vid1-poster.jpg', ratio: '16 / 9', caption: 'Traffic violation or disturbance: arrested' },
+          { src: 'assets/projects/asapoop/web/ending-late.jpg', ratio: '16 / 9', caption: 'Late: unsuccessful' },
+          { src: 'assets/projects/asapoop/web/asapoop3.jpg', ratio: '16 / 9', caption: 'On time: successful, the toilet seat pops open' },
         ],
       },
       {
         label: 'How the system was built',
+        text: 'We took an old bike, a bike trainer, a bell, a portable toilet and some electronics, and turned them into one game controller.',
         columns: 'row', // the two diagrams side by side at the same height
         media: [
           { src: 'assets/projects/asapoop/web/diagram-build.jpg', ratio: '1290 / 765', alt: 'The bike controller: bike bell and open circuit, Arduino tachometer, bike trainer, servo motor with hinges and linkage, reconstructed bike parts' },
@@ -842,7 +884,17 @@ window.PROJECTS = [
         ],
       },
       {
+        label: 'How we turned the bike into a controller',
+        cardCols: 3,
+        cards: [
+          { heading: 'Tachometer', text: 'Menu: scroll<br>Game: speed', media: { src: 'assets/projects/asapoop/web/asapoop4.jpg', ratio: '16 / 9', alt: 'The tachometer reading the pedals' } },
+          { heading: 'Bike bell', text: 'Menu: select<br>Game: ring at pedestrians', media: { src: 'assets/projects/asapoop/web/bell.jpg', ratio: '16 / 9', alt: 'The bike bell, wired as an open circuit' } },
+          { heading: 'Motor', text: 'Success: pops up the toilet seat', media: { src: 'assets/projects/asapoop/web/seat-open.jpg', ratio: '16 / 9', alt: 'The servo lifting the toilet seat' } },
+        ],
+      },
+      {
         label: 'Playtests',
+        text: 'Playtests turned into a workout. The controller makes every move in the game a real physical one.',
         columns: 3,
         media: [
           { src: 'assets/projects/asapoop/web/real-player1.mp4', poster: 'assets/projects/asapoop/web/real-player1-poster.jpg', ratio: '3 / 4' },
