@@ -372,7 +372,7 @@ window.PROJECTS = [
     blurb: 'An easy, open-source robotic hand kit for education and research',
     tags: ['Robotics', 'Education', 'Open Source', 'Assistive Technology'],
     summary:
-      'CuedKit is a low-cost robotic hand and arm kit that performs Mandarin Cued Speech. </br> </br> Anyone can order a kit from me, available at the cost of materials. It includes the printed hand and arm, the electronics and the face sheet, plus video assembly guides. </br> </br> Later, the user can also follow the course to play and learn.',
+      'CuedKit is a low-cost robotic hand and arm kit for learning Mandarin Cued Speech. It pairs a build-it-yourself robot with video assembly guides and an interactive course.',
     meta: {
       Timeline: 'Aug – Oct 2026',
       Role: 'Designer & Developer',
@@ -391,24 +391,26 @@ window.PROJECTS = [
     ],
     sections: [
       {
-        title: 'How it works',
-        label: 'Step 1',
-        heading: 'Order the kit',
-        text: 'Order a kit for about 50 USD (~330 CNY) from the website. It is available at cost, with no profit. This is nearly 60% cheaper than my previous version with a prefabricated hand.',
+        text: [
+          'While building <a href="cueddata">CuedData</a>, I bought an expensive robotic hand that couldn’t even make a peace sign. More dexterous hands cost much more, and the open-source designs I found were difficult to print and assemble.',
+          'So I decided to build my own.',
+        ],
       },
       {
-        label: 'Step 2',
-        heading: 'Receive the kit',
-        text: 'The kit arrives with the printed hand and arm, the electronics, and a face sheet printed on A4 that marks where the arm points for each hand position.',
+        title: 'The kit',
+        heading: '1. Order your kit',
+        text: [
+          'You can order CuedKit from my website at the cost of materials, about <b>US$50 (330 CNY)</b>. That’s <b>nearly 60% less</b> than my previous version with a prefabricated hand.',
+          'The kit includes a 3D-printed hand and arm, electronics and an A4 face sheet that shows where the hand should move for each cue.',
+        ],
         mediaWidth: '54em', // as wide as the paragraph
         media: [
           { src: 'assets/projects/cuedkit/web/parts-list.jpg?v=2', ratio: '2000 / 548', alt: 'Parts list: hand, arm, electronics and the face sheet' },
         ],
       },
       {
-        label: 'Step 3',
-        heading: 'Follow guided assembly',
-        text: 'The user follows the step-by-step video tutorials to assemble the hand and the arm.',
+        heading: '2. Assemble the hand and arm',
+        text: 'My video guides walk learners through assembling the hand and arm, one step at a time.',
         columns: 'row', // the recording and the assembly render side by side, same height
         media: [
           { src: 'assets/projects/cuedkit/web/hand-assembly-page.mp4', poster: 'assets/projects/cuedkit/web/hand-assembly-page-poster.jpg', ratio: '1710 / 1696', caption: 'Hand assembly page' },
@@ -416,12 +418,11 @@ window.PROJECTS = [
         ],
       },
       {
-        label: 'Step 4',
-        heading: 'Learn through the course',
+        heading: '3. Learn Cued Speech',
         text: [
-          'Finally, the user connects the hand to the web course, which teaches Cued Speech in thirteen short lessons, from the 8 handshapes and 5 positions to full sentences.',
+          'Learners connect the hand to a web course. Thirteen short lessons take them from the eight handshapes and five positions of Mandarin Cued Speech to full sentences.',
           'On the pinyin chart, tap any sound and watch the hand cue it. Later, learners build the cue themselves by picking the handshape and position.',
-          '<a class="pop" href="https://floracao111.github.io/cuedkit/download.html" target="_blank" rel="noopener">Preview the course website here!</a>',
+          '<a class="pop" href="https://floracao111.github.io/cuedkit/download.html" target="_blank" rel="noopener">Preview the course</a>',
         ],
         columns: 'row',
         media: [
@@ -430,13 +431,7 @@ window.PROJECTS = [
         ],
       },
       {
-        title: 'Origin',
-        text: [
-          'While building <a href="cueddata">CuedData</a>, I needed a robotic hand. There were no open-source robotic hands that were easy to print or assemble, so I bought a prefabricated one online. It was not cheap, and it still was not dexterous enough to perform one of the handshapes (a peace sign). The more dexterous options were significantly more expensive.',
-          'So I decided to build my own: simple to assemble, and just dexterous enough for Cued Speech. I designed it as an open-source kit available at cost, so others would not run into the same problem.',
-        ],
-      },
-      {
+        title: 'Design context',
         heading: 'Why a physical robot?',
         text: [
           'Physical teaching aids remain useful because they can be observed, manipulated, and revisited in real space. A robotic hand can sit on a desk, hold a Cued Speech shape, and be interacted with directly.',
@@ -491,9 +486,9 @@ window.PROJECTS = [
         textPair: true,
       },
       {
-        title: 'Robotic hand iterations',
+        title: 'Developing the robotic hand',
         text: [
-          'My goal was to print as many parts in place as possible, so the hand is easy to print and quick to put together.',
+          'The hand was the hardest part of CuedKit to design. It needed to form all eight Mandarin Cued Speech handshapes while staying affordable and easy to assemble. I designed as many parts as possible to print in place.',
           '<a href="cueddata">CuedData</a>’s prefabricated hand couldn’t move its index finger sideways, so it couldn’t form the 8th handshape. CuedKit gives the index finger its own servo.',
         ],
         columns: 3,
@@ -507,7 +502,6 @@ window.PROJECTS = [
         ],
       },
       {
-        text: 'Step-by-step guides like these are live on the website. See more in the next section.',
         columns: 3,
         media: [
           { src: 'assets/projects/cuedkit/web/tutorial1.mp4', poster: 'assets/projects/cuedkit/web/tutorial1-poster.jpg', ratio: '16 / 9' },
