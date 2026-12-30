@@ -388,6 +388,7 @@ img, video {
   text-decoration-thickness: 1px;
 }
 
+.identity__nav .identity__link,
 .identity__nav a:hover,
 .identity__nav a[aria-current='page'] {
   text-decoration-line: underline;
@@ -1295,6 +1296,23 @@ img, video {
 /* About: two sizes only — small grey labels and 17px text (links included) */
 .about > .block:first-child {
   margin-top: 0;
+}
+
+.identity__bio {
+  max-width: 22em;
+  text-wrap: balance;
+}
+
+.identity__bio .block + .block {
+  margin-top: 22px;
+}
+
+.identity__bio .block__text {
+  row-gap: 5px;
+}
+
+.identity__bio .about__note {
+  display: block;
 }
 
 /* light aside after the school, same size as the text */

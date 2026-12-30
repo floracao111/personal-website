@@ -129,11 +129,33 @@
         s.nameImage ? `<img src="${esc(s.nameImage)}" alt="${esc(s.name)}">` : esc(s.name)
       }</a>
       <div class="identity__info">
+        ${!edition && active === 'home' ? `<div class="about identity__bio">
+        <section class="block">
+          <div class="block__text">
+            <p class="label">I’m a</p>
+            <div class="block__body"><p>Creative Technologist<br>HCI Researcher<br>Artist</p></div>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block__text">
+            <p class="label">Currently at</p>
+            <div class="block__body"><p>Parsons School of Design<br>BFA Design &amp; Technology&nbsp;’27</p></div>
+          </div>
+        </section>
+        </div>` : ''}
         ${intro.length ? `<div class="identity__intro">${intro.map((t) => `<p>${t}</p>`).join('')}</div>` : ''}
         ${(s.focus || []).length ? `<ul class="identity__focus">${s.focus.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
         <nav class="identity__nav" aria-label="Primary">
           ${s.nav
-            .map((n) => `<a href="${esc(n.href)}"${n.id === active ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`)
+            .map((n) => {
+              if (!edition && n.id === 'about') {
+                return active === 'about'
+                  ? '<a class="identity__link" href="./">Home</a>'
+                  : `<a class="identity__link" href="${esc(n.href)}">Contact</a>`;
+              }
+              return `<a href="${esc(n.href)}"${n.id === active ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`;
+            })
             .join('')}
         </nav>
       </div>

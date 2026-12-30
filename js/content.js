@@ -159,7 +159,7 @@ window.PROJECTS = [
       },
       {
         heading: 'Design question',
-        quote: 'How can I build a system to rapidly generate large-scale Cued Speech data for educational AI?',
+        text: '<span class="big">How can I build a system to rapidly generate large-scale Cued Speech data for educational AI?</span>',
       },
       {
         heading: 'Framework of this project',
@@ -573,7 +573,7 @@ window.PROJECTS = [
       },
       {
         heading: 'Research question',
-        text: '<span class="tone-big">How can we visualize and control VLM inferential privacy risks effectively across different contexts?</span>',
+        text: '<span class="big">How can we visualize and control VLM inferential privacy risks effectively across different contexts?</span>',
       },
       {
         heading: 'Research overview',
@@ -792,6 +792,7 @@ window.PROJECTS = [
         label: 'Fabrication',
         text: 'The arm is mostly 3D printed. I modeled its limbs to curve like bones, so it seems to hunch over its work.',
         columns: 3,
+        mediaWidth: '54em',
         media: [
           { src: 'assets/projects/literal-language-machine/web/process1.mp4', poster: 'assets/projects/literal-language-machine/web/process1-poster.jpg', ratio: '9 / 16' },
           { src: 'assets/projects/literal-language-machine/web/process2.mp4', poster: 'assets/projects/literal-language-machine/web/process2-poster.jpg', ratio: '9 / 16' },
@@ -800,6 +801,7 @@ window.PROJECTS = [
       },
       {
         columns: 1,
+        mediaWidth: '54em',
         media: [
           { src: 'assets/projects/literal-language-machine/web/process.png' },
         ],
@@ -938,6 +940,7 @@ window.PROJECTS = [
     summary: 'Draw a line art. See it turn into pixel art!',
     tags: ['Hardware Hacking', 'Interactive Game', 'Generative AI'],
     meta: {
+      Context: 'Parsons class project: Small Linux Devices, Large Language Models (PSAM 5600)',
       Timeline: 'Oct – Dec 2026',
       Medium: 'TrimUI Brick Pro, Claude Sonnet 5.5, Oracle Cloud',
       Professor: 'David Carroll',
