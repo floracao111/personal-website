@@ -147,7 +147,7 @@
         <section class="block identity__also">
           <div class="block__text">
             <p class="label">Also</p>
-            <p class="label">An ENTP and a 2nd‑degree black belt, if you care&nbsp;<span class="identity__smiley">☺︎</span></p>
+            <p class="label">A 2nd‑degree black belt<br>and an ENTP, if you care&nbsp;<span class="identity__smiley">☺︎</span></p>
           </div>
         </section>
         </div>` : ''}
