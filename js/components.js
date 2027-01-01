@@ -143,6 +143,13 @@
             <div class="block__body"><p>Parsons School of Design<br>BFA Design &amp; Technology&nbsp;’27</p></div>
           </div>
         </section>
+
+        <section class="block identity__also">
+          <div class="block__text">
+            <p class="label">Also</p>
+            <p class="label">An ENTP and a 2nd‑degree black belt, if you care&nbsp;<span class="identity__smiley">☺︎</span></p>
+          </div>
+        </section>
         </div>` : ''}
         ${intro.length ? `<div class="identity__intro">${intro.map((t) => `<p>${t}</p>`).join('')}</div>` : ''}
         ${(s.focus || []).length ? `<ul class="identity__focus">${s.focus.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
