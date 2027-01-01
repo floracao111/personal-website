@@ -133,7 +133,7 @@
         <section class="block">
           <div class="block__text">
             <p class="label">I’m a</p>
-            <div class="block__body"><p>Creative Technologist<br>HCI Researcher<br>Artist</p></div>
+            <div class="block__body"><p>Creative Technologist<br>HCI Researcher</p></div>
           </div>
         </section>
 
